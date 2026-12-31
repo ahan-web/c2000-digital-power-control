@@ -54,4 +54,4 @@ CSV는 입력과 관측을 구분한다. 검사기는 요청과 고장 입력으
 
 이 기록으로 답할 수 있는 범위는 더 좁다. 첫 판정에서는 과전류가 우선했고 소프트웨어는 출력 허용을 거둬야 했다. 뒤이어 발생한 생존 신호 만료는 입력 기록에 남았지만 최초 원인을 덮어쓰지 않았다. 복귀 후 다시 만료됐을 때 비로소 새 고장 구간이 시작됐다. 물리적으로 무엇이 출력을 멈췄는지는 모델로 알 수 없다. 대신 오류 메시지 하나만 남겼을 때 조사가 어디서 빗나갈 수 있는지는 정확히 짚을 수 있다.
 
-[실습](../17-fault-response) · [모델](../17-fault-response/src/response.py) · [입력표](../17-fault-response/fixtures) · [테스트](../17-fault-response/tests/test_response.py) · [설계 결정](../17-fault-response/ADR.md)
+[실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/17-fault-response) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/17-fault-response/src/response.py) · [입력표](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/17-fault-response/fixtures) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/17-fault-response/tests/test_response.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/17-fault-response/ADR.md)

@@ -36,7 +36,7 @@ The rule is to keep selecting the old pair until a new record is sealed. When th
 
 ## Interrupt every transition
 
-The [host model](../25-dual-core-recovery) takes the [event list](../25-dual-core-recovery/fixtures/cuts.json) and places an imaginary reset before the first event and after every subsequent one. Each reset is a separate experiment. If one restart gets no reply, that does not prevent us from studying a later cut in a different run.
+The [host model](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery) takes the [event list](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery/fixtures/cuts.json) and places an imaginary reset before the first event and after every subsequent one. Each reset is a separate experiment. If one restart gets no reply, that does not prevent us from studying a later cut in a different run.
 
 The first four events receive and verify M, then receive and verify N. At cut 2 the first verification has succeeded. Choosing the newest verified image independently on each side would now give M+K. The previous record still selects J+K. At cut 4 both checks have passed, but we have yet to see the candidates exchange a single message.
 
@@ -44,7 +44,7 @@ Event 5 admits the candidate to trial only after both checks and the compatibili
 
 Event 8 begins a new record. This is the point at which I most want to interrupt the design. The candidate has passed every application test in the model, and some persistent evidence of it now exists. The record is still partial. Only event 9 seals it.
 
-The [replay code](../25-dual-core-recovery/src/recovery.py) asks for fresh replies after each reset. The [normal case](../25-dual-core-recovery/fixtures/cuts.json) produces the following line.
+The [replay code](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery/src/recovery.py) asks for fresh replies after each reset. The [normal case](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery/fixtures/cuts.json) produces the following line.
 
 ```text
 PASS 0=J+K 1=J+K 2=J+K 3=J+K 4=J+K 5=J+K 6=WAIT 7=J+K 8=J+K 9=M+N
@@ -54,9 +54,9 @@ The interesting entry is 6. The old pair is still selected, but only J answers o
 
 ## Why I vary the replies as well as the record
 
-In the [torn-record case](../25-dual-core-recovery/fixtures/torn.json) I give the imagined restart at cut 8 replies from M and N. I also give it an optimistic report claiming M+N. The result is `FAIL cut=8 record=partial expected=WAIT claimed=M+N`. Even two matching candidate replies cannot complete an interrupted commit. Their identities disagree with the pair the record still selects. If J and K had answered, the decision at that same cut would have been J+K.
+In the [torn-record case](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery/fixtures/torn.json) I give the imagined restart at cut 8 replies from M and N. I also give it an optimistic report claiming M+N. The result is `FAIL cut=8 record=partial expected=WAIT claimed=M+N`. Even two matching candidate replies cannot complete an interrupted commit. Their identities disagree with the pair the record still selects. If J and K had answered, the decision at that same cut would have been J+K.
 
-The other failures need less imagination. At cut 2 a report claims the mixed pair M+K. At cut 6 a report claims J+K despite the silence from the second CPU. The [tests](../25-dual-core-recovery/tests/test_recovery.py) go one step further and return the old identities after the seal. Waiting is still the right answer. The direction of the mismatch makes no difference.
+The other failures need less imagination. At cut 2 a report claims the mixed pair M+K. At cut 6 a report claims J+K despite the silence from the second CPU. The [tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery/tests/test_recovery.py) go one step further and return the old identities after the seal. Waiting is still the right answer. The direction of the mismatch makes no difference.
 
 In the file, replies are fresh by construction. An actual implementation would need evidence tying each response to a particular boot attempt and to the intended images. Two version strings alone cannot do that. The compatibility list also needs an owner who can explain which interface changes were tested. Nothing in a flash comparison supplies that knowledge.
 

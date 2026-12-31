@@ -36,7 +36,7 @@ TI의 [직렬 플래시 프로그래밍 예제 SPRABV4I §5.1.2–5.1.3·6.2.4](
 
 ## 전이가 일어날 때마다 중단해 본다
 
-[호스트 모델](../25-dual-core-recovery)은 [사건 목록](../25-dual-core-recovery/fixtures/cuts.json)의 첫 사건 직전과 이후 매 사건 직후에 리셋이 일어난다고 가정한다. 각 리셋은 별개의 실험이다. 한 번의 재기동에서 응답이 없었다고 해서 다른 실행에서 더 뒤쪽의 중단 지점을 살펴보지 못하는 것은 아니다.
+[호스트 모델](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery)은 [사건 목록](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery/fixtures/cuts.json)의 첫 사건 직전과 이후 매 사건 직후에 리셋이 일어난다고 가정한다. 각 리셋은 별개의 실험이다. 한 번의 재기동에서 응답이 없었다고 해서 다른 실행에서 더 뒤쪽의 중단 지점을 살펴보지 못하는 것은 아니다.
 
 처음 네 사건은 M 수신과 검증, N 수신과 검증이다. 중단 지점 2에서는 첫 번째 검증이 끝났다. CPU별로 검증을 통과한 최신 이미지를 고르면 이때 M+K가 나온다. 기존 기록이 선택하는 쌍은 여전히 J+K다. 지점 4에서는 두 검증을 모두 통과했지만 두 후보가 메시지 하나 주고받은 모습도 아직 보지 못했다.
 
@@ -44,7 +44,7 @@ TI의 [직렬 플래시 프로그래밍 예제 SPRABV4I §5.1.2–5.1.3·6.2.4](
 
 사건 8에서 새 기록을 쓰기 시작한다. 설계를 검토하면서 가장 중단해 보고 싶은 대목이다. 모델에 있는 애플리케이션 시험은 모두 통과했고 영속 저장소에도 그 흔적이 조금 남았다. 그래도 기록은 불완전하다. 사건 9에 이르러야 확정된다.
 
-[재현 코드](../25-dual-core-recovery/src/recovery.py)는 리셋할 때마다 새로 받은 응답을 요구한다. [정상 사례](../25-dual-core-recovery/fixtures/cuts.json)의 결과는 다음 한 줄이다.
+[재현 코드](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery/src/recovery.py)는 리셋할 때마다 새로 받은 응답을 요구한다. [정상 사례](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery/fixtures/cuts.json)의 결과는 다음 한 줄이다.
 
 ```text
 PASS 0=J+K 1=J+K 2=J+K 3=J+K 4=J+K 5=J+K 6=WAIT 7=J+K 8=J+K 9=M+N
@@ -54,9 +54,9 @@ PASS 0=J+K 1=J+K 2=J+K 3=J+K 4=J+K 5=J+K 6=WAIT 7=J+K 8=J+K 9=M+N
 
 ## 기록뿐 아니라 응답도 바꾸는 이유
 
-[확정 기록이 끊긴 사례](../25-dual-core-recovery/fixtures/torn.json)에서는 지점 8에서 재기동한 뒤 M과 N이 응답했다고 가정한다. 보고서에도 낙관적으로 M+N이라고 적어 둔다. 결과는 `FAIL cut=8 record=partial expected=WAIT claimed=M+N`이다. 두 후보가 나란히 응답해도 중단된 확정 절차를 마무리해 줄 수는 없다. 응답한 이미지가 기록상 선택된 쌍과 다르다. 같은 지점에서 J와 K가 응답했다면 판정은 J+K였을 것이다.
+[확정 기록이 끊긴 사례](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery/fixtures/torn.json)에서는 지점 8에서 재기동한 뒤 M과 N이 응답했다고 가정한다. 보고서에도 낙관적으로 M+N이라고 적어 둔다. 결과는 `FAIL cut=8 record=partial expected=WAIT claimed=M+N`이다. 두 후보가 나란히 응답해도 중단된 확정 절차를 마무리해 줄 수는 없다. 응답한 이미지가 기록상 선택된 쌍과 다르다. 같은 지점에서 J와 K가 응답했다면 판정은 J+K였을 것이다.
 
-다른 실패는 좀 더 단순하다. 지점 2에서는 새것과 이전 것을 섞은 M+K라고 보고한다. 지점 6에서는 두 번째 CPU가 침묵하는데도 J+K라고 보고한다. [단위 테스트](../25-dual-core-recovery/tests/test_recovery.py)에서는 한 걸음 더 나아가 확정이 끝난 뒤 이전 이미지들이 응답하게 했다. 이때도 대기해야 한다. 어느 쪽이 더 최신인지와 무관하게 불일치가 문제다.
+다른 실패는 좀 더 단순하다. 지점 2에서는 새것과 이전 것을 섞은 M+K라고 보고한다. 지점 6에서는 두 번째 CPU가 침묵하는데도 J+K라고 보고한다. [단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery/tests/test_recovery.py)에서는 한 걸음 더 나아가 확정이 끝난 뒤 이전 이미지들이 응답하게 했다. 이때도 대기해야 한다. 어느 쪽이 더 최신인지와 무관하게 불일치가 문제다.
 
 입력 파일에서는 응답을 이번 기동에서 받았다고 미리 가정한다. 실제 구현에서는 각 응답이 어느 기동 시도와 어느 이미지에서 왔는지 연결할 근거가 필요하다. 버전 문자열 두 개만으로는 부족하다. 호환 목록에도 어느 인터페이스 변경을 시험했는지 설명할 사람이 있어야 한다. 플래시 내용을 비교해서는 얻을 수 없는 정보다.
 

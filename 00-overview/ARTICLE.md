@@ -12,7 +12,7 @@ This is the organizing question behind a series of 34 articles for firmware deve
 
 ## Start with an uncomfortable observation
 
-The central case in [Part 15](../15-stale-reference) is a reference that survives a transition. Historical engineering notes describe comparing values at several points and repeating transitions while investigating a lingering intermediate value. Static review also shows a conditional rewrite when targets differ. I cannot connect those observations into a verified sequence of software changes or say that a field failure was resolved.
+The central case in [Part 15](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/15-stale-reference) is a reference that survives a transition. Historical engineering notes describe comparing values at several points and repeating transitions while investigating a lingering intermediate value. Static review also shows a conditional rewrite when targets differ. I cannot connect those observations into a verified sequence of software changes or say that a field failure was resolved.
 
 That gap makes a good question for a synthetic exercise. Imagine three records carrying the same command identity. The host has a reply. The other processor has acknowledged receipt. At the next eligible tick the control calculation still uses an earlier reference. All three records can be accurate. The useful question is how far the new request traveled before its identity disappeared.
 
@@ -24,7 +24,7 @@ I remember a battery application with two buck outputs serving opposite terminal
 
 For the exercises, assume a shared bus and reference, two ideal average sources and a reversible series path with inductance L, resistance R and battery EMF E. Current into the positive battery terminal is positive. With A on that side and B on the negative side, the model gives `vΔ ≈ (dA − dB) × Vbus` and `L × di/dt = vΔ − E − R × i`.
 
-In [Part 03](../03-differential-output), a positive 4 V difference goes with either +0.5 A or −0.5 A in two invented equilibria. You can change direction without reversing that difference. You also need to distinguish the direction of current now from its slope. That distinction will matter again when a stop request arrives.
+In [Part 03](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output), a positive 4 V difference goes with either +0.5 A or −0.5 A in two invented equilibria. You can change direction without reversing that difference. You also need to distinguish the direction of current now from its slope. That distinction will matter again when a stop request arrives.
 
 ## Follow one sample
 
@@ -89,40 +89,40 @@ Each topic links to its lab folder. Open the English or Korean article from the 
 
 | Part | Topic | Check |
 | --- | --- | --- |
-| 01 | [What a buck controls](../01-buck-basics) | Derive the equilibrium |
-| 02 | [Sample to PWM](../02-sample-to-pwm) | Check two timing margins |
-| 03 | [Differential output](../03-differential-output) | Set the current sign |
-| 04 | [Dual-core startup](../04-dual-core-startup) | Locate the executable loop |
-| 05 | [Control ticks](../05-control-ticks) | Count visits per channel |
-| 06 | [CLA sample pair](../06-cla-sample-pair) | Compare ages |
-| 07 | [Measurement calibration](../07-measurement-calibration) | Recover units |
-| 08 | [Filter delay](../08-filter-delay) | Trace a step across a transition |
-| 09 | [Current loop](../09-current-loop) | Locate the proportional term |
-| 10 | [CC to CV](../10-cc-cv-transition) | Find the reference owner |
-| 11 | [PWM update](../11-pwm-update) | Identify the accepting cycle |
-| 12 | [Channel sharing](../12-channel-sharing) | Distinguish totals from individual loops |
-| 13 | [Host command](../13-host-command) | Interpret a reply |
-| 14 | [IPC ownership](../14-ipc-ownership) | Decide when a buffer is free |
-| 15 | [The surviving reference](../15-stale-reference) | Find the first divergence |
-| 16 | [Telemetry](../16-telemetry) | Trace the displayed value |
-| 17 | [Fault response](../17-fault-response) | Separate detection and stop |
-| 18 | [Cycle reconstruction](../18-cycle-reconstruction) | Join evidence across paths |
-| 19 | [COFF to EABI](../19-coff-to-eabi) | Identify binary assumptions |
-| 20 | [C28x octets](../20-c28x-octets) | Count transferred units |
-| 21 | [Peripheral ownership](../21-peripheral-ownership) | Reassign processor roles |
-| 22 | [Ethernet update](../22-ethernet-update) | Distinguish receipt and acceptance |
-| 23 | [Load and run](../23-load-and-run) | Check execution placement |
-| 24 | [Flash execution](../24-flash-execution) | Trace live dependencies |
-| 25 | [Dual-core recovery](../25-dual-core-recovery) | Check image pairing |
-| 26 | [Shunt current](../26-shunt-current) | Follow gain and polarity |
-| 27 | [Voltage sensing](../27-voltage-sensing) | Identify the sense points |
-| 28 | [SAR decoding](../28-sar-decoding) | Reassemble an 18-bit example |
-| 29 | [Settling error](../29-settling-error) | Build an error budget |
-| 30 | [Math accelerators](../30-math-accelerators) | Compare with a deadline |
-| 31 | [Hardware trip](../31-hardware-trip) | Follow the possible route |
-| 32 | [Real-time debugging](../32-real-time-debug) | Bound an observation |
-| 33 | [Back-to-back MOSFETs](../33-back-to-back-mosfets) | Check both polarities |
-| 34 | [Failure analysis](../34-failure-analysis) | Separate evidence and cause |
+| 01 | [What a buck controls](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics) | Derive the equilibrium |
+| 02 | [Sample to PWM](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm) | Check two timing margins |
+| 03 | [Differential output](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output) | Set the current sign |
+| 04 | [Dual-core startup](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup) | Locate the executable loop |
+| 05 | [Control ticks](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/05-control-ticks) | Count visits per channel |
+| 06 | [CLA sample pair](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/06-cla-sample-pair) | Compare ages |
+| 07 | [Measurement calibration](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/07-measurement-calibration) | Recover units |
+| 08 | [Filter delay](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/08-filter-delay) | Trace a step across a transition |
+| 09 | [Current loop](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop) | Locate the proportional term |
+| 10 | [CC to CV](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition) | Find the reference owner |
+| 11 | [PWM update](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update) | Identify the accepting cycle |
+| 12 | [Channel sharing](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/12-channel-sharing) | Distinguish totals from individual loops |
+| 13 | [Host command](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/13-host-command) | Interpret a reply |
+| 14 | [IPC ownership](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/14-ipc-ownership) | Decide when a buffer is free |
+| 15 | [The surviving reference](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/15-stale-reference) | Find the first divergence |
+| 16 | [Telemetry](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/16-telemetry) | Trace the displayed value |
+| 17 | [Fault response](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/17-fault-response) | Separate detection and stop |
+| 18 | [Cycle reconstruction](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/18-cycle-reconstruction) | Join evidence across paths |
+| 19 | [COFF to EABI](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi) | Identify binary assumptions |
+| 20 | [C28x octets](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets) | Count transferred units |
+| 21 | [Peripheral ownership](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership) | Reassign processor roles |
+| 22 | [Ethernet update](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update) | Distinguish receipt and acceptance |
+| 23 | [Load and run](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/23-load-and-run) | Check execution placement |
+| 24 | [Flash execution](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/24-flash-execution) | Trace live dependencies |
+| 25 | [Dual-core recovery](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery) | Check image pairing |
+| 26 | [Shunt current](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/26-shunt-current) | Follow gain and polarity |
+| 27 | [Voltage sensing](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing) | Identify the sense points |
+| 28 | [SAR decoding](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding) | Reassemble an 18-bit example |
+| 29 | [Settling error](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/29-settling-error) | Build an error budget |
+| 30 | [Math accelerators](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/30-math-accelerators) | Compare with a deadline |
+| 31 | [Hardware trip](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/31-hardware-trip) | Follow the possible route |
+| 32 | [Real-time debugging](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/32-real-time-debug) | Bound an observation |
+| 33 | [Back-to-back MOSFETs](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/33-back-to-back-mosfets) | Check both polarities |
+| 34 | [Failure analysis](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/34-failure-analysis) | Separate evidence and cause |
 
 ## Keep the evidence with the claim
 
@@ -130,4 +130,4 @@ The [TI device page](https://www.ti.com/product/TMS320F28377D) identifies availa
 
 Start the host exercises with the normal input, then change one assumption and read the reason for rejection. All numbers in the exercises are synthetic. No board, power source or firmware tool is required. The most useful result to keep is often a pair of rows that look identical at one observation point and differ at the next.
 
-[Reading guide](../00-overview) · [Decision record](../00-overview/ADR.md)
+[Reading guide](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/00-overview) · [Decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/00-overview/ADR.md)

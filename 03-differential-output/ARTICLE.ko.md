@@ -10,7 +10,7 @@
 
 기억에 따르면 상위 인버터 쪽에서 전원을 받아 두 벅 출력이 배터리 양쪽 단자를 각각 맡았다. 제어 코드를 보면 논리 채널 하나에 PWM 모듈 한 쌍을 배정하고 한 레그는 기준 듀티를 유지한 채 다른 쪽에 제한된 조정분을 더한다. 충전과 방전 요청의 전류 부호도 다르다. 이 단서로 설명용 모델을 세울 수 있다. 실제 핀과 단자의 대응, 절연, 기준점 공유 여부와 역방향 전력 경로는 확인되지 않았다.
 
-아래 수치는 모두 가상 모델용이다. [01편](../01-buck-basics)에서는 단일 벅의 근사식을, [02편](../02-sample-to-pwm)에서는 두 듀티가 같은 구간에 적용되는지 확인해야 하는 이유를 다뤘다.
+아래 수치는 모두 가상 모델용이다. [01편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics)에서는 단일 벅의 근사식을, [02편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm)에서는 두 듀티가 같은 구간에 적용되는지 확인해야 하는 이유를 다뤘다.
 
 ## 전압마다 어디를 기준으로 쟀는지 정한다
 
@@ -71,7 +71,7 @@ high 행의 초기 전류를 임의로 +0.2 A로 정했다. 그 순간 저항 �
 | 모델 전류 | 양극으로 향하는 화살표 | 가정한 경로의 존재 |
 | 보고 전류 | 센서 방향과 이득, 오프셋 | 별도로 확인한 극성 근거 |
 
-코드의 부호 있는 지령은 첫 항목을 추적할 단서다. 그것만으로 센서를 보정할 수는 없다. [26편](../26-shunt-current)에서 이 문제를 다룬다.
+코드의 부호 있는 지령은 첫 항목을 추적할 단서다. 그것만으로 센서를 보정할 수는 없다. [26편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/26-shunt-current)에서 이 문제를 다룬다.
 
 ## 한 레그를 고정하면 무엇이 편할까?
 
@@ -79,8 +79,8 @@ high 행의 초기 전류를 임의로 +0.2 A로 정했다. 그 순간 저항 �
 
 공통 기준을 정하고 두 쪽에 조정량을 나누는 방법도 있다. 그러면 양쪽 한계를 검사하고 반영 시점도 맞춰야 한다. high에서 shift로 옮길 때 A만 먼저 새 값이 되면 잠시 전압차가 6 V다. B부터 바뀌면 2 V다. 어느 쪽도 의도한 4 V가 아니다. 양 끝 조건이 맞아도 전환 중간까지 맞는다고 할 수 없음을 보여 주는 산술 예다. 실제 장치에서 이런 시차가 발생했는지는 알 수 없다.
 
-TI의 [단일 벅 가이드](https://www.ti.com/lit/ug/tidu986a/tidu986a.pdf)는 출력 하나를 읽는 기준이 된다. 한 레그 안의 상보 게이트 신호 두 개, 공통 출력에 전류를 보내는 인터리브 두 상, 두 단자 전위, 논리 채널 두 개의 병렬 운전은 각기 다른 설계 문제다. PWM 개수만 세어서는 구분할 수 없다. 채널 분배는 [12편](../12-channel-sharing)에서 다룬다.
+TI의 [단일 벅 가이드](https://www.ti.com/lit/ug/tidu986a/tidu986a.pdf)는 출력 하나를 읽는 기준이 된다. 한 레그 안의 상보 게이트 신호 두 개, 공통 출력에 전류를 보내는 인터리브 두 상, 두 단자 전위, 논리 채널 두 개의 병렬 운전은 각기 다른 설계 문제다. PWM 개수만 세어서는 구분할 수 없다. 채널 분배는 [12편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/12-channel-sharing)에서 다룬다.
 
 마지막으로 양의 E에서 전류가 음수이면 이 부호 규약상 이상적인 배터리 전압원이 전력을 내놓는다. 상위에서 누가 그 전력을 받는지, 저장하거나 소모하는지, 계통에 연결되는지는 모델에 없다. 표에 기록한 전류 방향까지만 설명할 수 있다.
 
-[실습 안내](../03-differential-output) · [모델](../03-differential-output/src/difference.py) · [합성 입력](../03-differential-output/fixtures) · [단위 테스트](../03-differential-output/tests/test_difference.py) · [설계 결정](../03-differential-output/ADR.md)
+[실습 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/src/difference.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/fixtures) · [단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/tests/test_difference.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/ADR.md)

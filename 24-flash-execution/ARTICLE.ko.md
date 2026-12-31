@@ -46,13 +46,13 @@
 
 ## 문제가 드러나는 곳은 시점 7의 한 줄이다
 
-[로컬 실습](../24-flash-execution)의 시점과 값은 모두 가상이다. [정상 입력](../24-flash-execution/fixtures/clear.json)에서는 시점 2에 관리 코드가 뱅크 A에 있다. CPU1이 3에 명령을 내린다. API와 호출부, 대기 경로는 RAM에 있다. 6에 인터럽트가 들어오고 7에 테이블을 읽고 8에 보조 함수를 실행한다. 9에 상태 기계가 준비 상태가 된다. 이 모델의 규칙에서는 이때부터 관리 코드가 다시 A에 나타날 수 있다.
+[로컬 실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/24-flash-execution)의 시점과 값은 모두 가상이다. [정상 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/24-flash-execution/fixtures/clear.json)에서는 시점 2에 관리 코드가 뱅크 A에 있다. CPU1이 3에 명령을 내린다. API와 호출부, 대기 경로는 RAM에 있다. 6에 인터럽트가 들어오고 7에 테이블을 읽고 8에 보조 함수를 실행한다. 9에 상태 기계가 준비 상태가 된다. 이 모델의 규칙에서는 이때부터 관리 코드가 다시 A에 나타날 수 있다.
 
-[검사기](../24-flash-execution/src/window.py)는 `[3,9)` 구간을 쓴다. 명령을 내린 시점은 포함하고 준비 상태가 된 시점은 제외한다. 파일 안에서 사건 순서를 정하기 위해 택한 규칙이다. 실제 하드웨어의 사이클 타이밍을 나타내지는 않는다. 검증은 10, 승인은 11에 이어진다. 기대값과 읽은 값이 모두 `[37, 81]`이면 `PASS CPU1 bank=A busy=[3,9) verified=2 words32`가 나온다.
+[검사기](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/24-flash-execution/src/window.py)는 `[3,9)` 구간을 쓴다. 명령을 내린 시점은 포함하고 준비 상태가 된 시점은 제외한다. 파일 안에서 사건 순서를 정하기 위해 택한 규칙이다. 실제 하드웨어의 사이클 타이밍을 나타내지는 않는다. 검증은 10, 승인은 11에 이어진다. 기대값과 읽은 값이 모두 `[37, 81]`이면 `PASS CPU1 bank=A busy=[3,9) verified=2 words32`가 나온다.
 
-[상수 참조 사례](../24-flash-execution/fixtures/constant.json)에서는 테이블이 놓인 영역만 바꾼다. 결과는 `FAIL tick=7 table reads busy bank A`다. 명령어 위치와 펌프 소유자, 데이터 비교는 여전히 문제가 없어 보인다. 함수 배치만 검토했으면 달라진 한 줄을 놓쳤을 것이다.
+[상수 참조 사례](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/24-flash-execution/fixtures/constant.json)에서는 테이블이 놓인 영역만 바꾼다. 결과는 `FAIL tick=7 table reads busy bank A`다. 명령어 위치와 펌프 소유자, 데이터 비교는 여전히 문제가 없어 보인다. 함수 배치만 검토했으면 달라진 한 줄을 놓쳤을 것이다.
 
-세 가지를 더 바꿔 보면 각각 다른 문제가 드러난다. 두 CPU를 모두 소유자로 적으면 펌프 검사에서 걸린다. 승인을 시점 8로 옮기면 완료와 비교보다 승인이 앞선다. 마지막에 읽은 워드만 바꾸면 `FAIL word[1] expected=81 read=80`이 나온다. [단위 테스트](../24-flash-execution/tests/test_window.py)에서는 기록 경로를 빼거나 검증 범위를 줄인 경우도 거부한다. 특정 보드에서 관찰한 고장 현상은 어느 예에도 쓰지 않았다.
+세 가지를 더 바꿔 보면 각각 다른 문제가 드러난다. 두 CPU를 모두 소유자로 적으면 펌프 검사에서 걸린다. 승인을 시점 8로 옮기면 완료와 비교보다 승인이 앞선다. 마지막에 읽은 워드만 바꾸면 `FAIL word[1] expected=81 read=80`이 나온다. [단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/24-flash-execution/tests/test_window.py)에서는 기록 경로를 빼거나 검증 범위를 줄인 경우도 거부한다. 특정 보드에서 관찰한 고장 현상은 어느 예에도 쓰지 않았다.
 
 ## 어디까지 상주시킬 것인가
 

@@ -69,4 +69,4 @@ PASS c010000035e1 words=3 octets=6 double_tag_offset=8
 
 검토할 때 유용한 문장은 호출부 옆에 적을 만큼 짧다. 빈틈없이 채운 3워드에 유효한 6옥텟이 있고 태그는 시작점에서 4옥텟 떨어져 있다. 다음 사람이 독립적으로 따져 볼 항목이 세 개다. 복사가 성공하고 전류가 맞아도 메시지가 온전하지 않을 수 있는 이유가 이 한 줄에 담긴다.
 
-[실습](../20-c28x-octets) · [설계 결정](../20-c28x-octets/ADR.md) · [모델](../20-c28x-octets/src/octets.py) · [결함 입력](../20-c28x-octets/fixtures/bugs.csv) · [테스트](../20-c28x-octets/tests/test_octets.py)
+[실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets/ADR.md) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets/src/octets.py) · [결함 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets/fixtures/bugs.csv) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets/tests/test_octets.py)

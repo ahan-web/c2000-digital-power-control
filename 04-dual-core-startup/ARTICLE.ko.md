@@ -10,7 +10,7 @@
 
 [TMS320F28377D 제품 설명](https://www.ti.com/product/TMS320F28377D)에는 C28x CPU 두 개와 제어 연산 가속기(CLA) 두 개가 나온다. 대칭 구조를 만들 수 있는 자원이다. 특정 프로그램이 실제로 그렇게 구성됐다고 말하려면 양쪽에서 실행할 태스크와 접근 가능한 메모리, 초기화와 트리거를 각각 찾아야 한다. 공통 호출은 그 조사를 시작할 단서다.
 
-[03편](../03-differential-output)에서 두 출력 전위를 구분했다. 여기서도 우연히 개수가 맞는 두 쌍을 조심해야 한다. 프로세서가 둘이고 전력 레그가 둘이라고 해서 한 프로세서가 한 레그씩 맡았다는 뜻은 아니다.
+[03편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output)에서 두 출력 전위를 구분했다. 여기서도 우연히 개수가 맞는 두 쌍을 조심해야 한다. 프로세서가 둘이고 전력 레그가 둘이라고 해서 한 프로세서가 한 레그씩 맡았다는 뜻은 아니다.
 
 ## 지금 어느 이미지를 읽고 있을까?
 
@@ -36,7 +36,7 @@
 
 다음으로 어느 태스크를 허용했고 어디서 요청하는지 표시한다. 벡터를 여럿 배정해도 허용한 태스크는 일부일 수 있다. 공통 기동 코드에서 요청을 보내더라도 상대 코어 쪽에서 대응하는 태스크의 배치와 초기화를 찾지 못했다면 의문이 남는다. 제어 쪽은 훨씬 더 멀리 따라갈 수 있었다. 관측하지 못한 다른 코어의 요청이 어떤 결과를 냈는지는 추론하기 어렵다.
 
-제어 쪽에서도 아직 유효한 측정값까지 확인한 것은 아니다. 첫 입력이 도착하기 전에 이미 핸들러가 실행 가능한 상태일 수 있다. [06편](../06-cla-sample-pair)에서는 서로 다른 태스크가 모은 전압과 전류를 한 쌍으로 봐도 되는지 따진다.
+제어 쪽에서도 아직 유효한 측정값까지 확인한 것은 아니다. 첫 입력이 도착하기 전에 이미 핸들러가 실행 가능한 상태일 수 있다. [06편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/06-cla-sample-pair)에서는 서로 다른 태스크가 모은 전압과 전류를 한 쌍으로 봐도 되는지 따진다.
 
 ## 준비됐다는 말이 두 번 다 참이라면
 
@@ -70,6 +70,6 @@ epoch=7 PASS consumption allowed
 
 추가로 정상 알림을 소비 뒤로 옮겨 보자. 필요한 이름은 모두 파일에 남아 있다. 그래도 처음 사용하려는 순간 `peer not ready`로 실패한다. 마지막에 목록만 대조하는 대신 매번 그 시점까지의 기록을 확인하는 이유다.
 
-실습은 소비를 허용하는 데서 끝난다. 타이머가 실제로 동작했는지, 첫 표본 쌍이 유효했는지, 게이트가 열렸는지, 전류가 흘렀는지는 알 수 없다. 첫 질문에 대한 답도 그만큼 좁다. 검토한 빌드 구조에서 제어 연산까지 따라갈 수 있는 쪽은 CPU1이다. 그 연산이 언제 처음 의미를 가졌는지 알려면 실행 일정과 입력이 더 필요하다. [05편](../05-control-ticks)에서 일정부터 살펴본다.
+실습은 소비를 허용하는 데서 끝난다. 타이머가 실제로 동작했는지, 첫 표본 쌍이 유효했는지, 게이트가 열렸는지, 전류가 흘렀는지는 알 수 없다. 첫 질문에 대한 답도 그만큼 좁다. 검토한 빌드 구조에서 제어 연산까지 따라갈 수 있는 쪽은 CPU1이다. 그 연산이 언제 처음 의미를 가졌는지 알려면 실행 일정과 입력이 더 필요하다. [05편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/05-control-ticks)에서 일정부터 살펴본다.
 
-[실습 안내](../04-dual-core-startup) · [모델](../04-dual-core-startup/src/startup.py) · [합성 입력](../04-dual-core-startup/fixtures) · [단위 테스트](../04-dual-core-startup/tests/test_startup.py) · [설계 결정](../04-dual-core-startup/ADR.md)
+[실습 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/src/startup.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/fixtures) · [단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/tests/test_startup.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/ADR.md)

@@ -67,4 +67,4 @@ expected   10  21  32  43  54  65  76  87
 
 수신 진행 막대는 남겨 두겠다. 다만 중복을 빼고 채운 자리 수를 표시하고 후보 판정은 따로 보여 주겠다. 앞의 숫자는 이미지의 몇 자리가 채워졌는지 알려 준다. 뒤의 판정은 막대가 끝까지 찬 뒤에도 거부가 될 수 있다.
 
-[실습](../22-ethernet-update) · [설계 결정](../22-ethernet-update/ADR.md) · [모델](../22-ethernet-update/src/receive.py) · [결함 입력](../22-ethernet-update/fixtures/gap.csv) · [테스트](../22-ethernet-update/tests/test_receive.py)
+[실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update/ADR.md) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update/src/receive.py) · [결함 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update/fixtures/gap.csv) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update/tests/test_receive.py)

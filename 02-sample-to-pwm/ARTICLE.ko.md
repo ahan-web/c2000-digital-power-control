@@ -10,7 +10,7 @@
 
 인터럽트 진입은 시간을 재기 편한 출발점이다. 하지만 알고 싶은 구간은 대개 그보다 길다. 핸들러가 시작하기 전에 이미 아날로그 입력을 받아들였고, 핸들러에서 돌아온 뒤에도 출력은 한동안 그대로일 수 있다.
 
-[01편](../01-buck-basics)에서는 듀티 요청이 이상적인 벅 출력에 어떤 영향을 주는지 따졌다. 이번에는 그 요청과 표본 하나를 연결해 본다. 아래의 틱은 전부 하나의 가상 시계로 센 값이다. 특정 소자의 마이크로초로 환산할 근거는 없다.
+[01편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics)에서는 듀티 요청이 이상적인 벅 출력에 어떤 영향을 주는지 따졌다. 이번에는 그 요청과 표본 하나를 연결해 본다. 아래의 틱은 전부 하나의 가상 시계로 센 값이다. 특정 소자의 마이크로초로 환산할 근거는 없다.
 
 ## 첫 시각은 요청을 보낸 때다
 
@@ -63,8 +63,8 @@ event  trigger hold  entry  ready  read  write   load   edge
 
 복사본에서 쓰기만 29틱으로 옮기면 한 틱을 남기고 통과한다. 이번에는 읽기를 12틱으로 당기고 쓰기를 31틱까지 밀어 보자. 두 문제가 함께 나와야 한다. 첫 번째 음수만 보고 멈추면 다음 디버깅에서 두 번째 문제를 다시 찾아야 한다.
 
-주기적으로 실행하는 시스템에서 반영을 놓치면 이전 비교값이 계속 활성 상태일 수 있다. 다음 쓰기가 대기 중인 값을 덮어 끝내 적용되지 않을 수도 있다. 정확히 한 주기가 더 걸렸다고 하려면 이후의 반영과 쓰기까지 알아야 한다. [11편](../11-pwm-update)에서 이 문제로 돌아온다.
+주기적으로 실행하는 시스템에서 반영을 놓치면 이전 비교값이 계속 활성 상태일 수 있다. 다음 쓰기가 대기 중인 값을 덮어 끝내 적용되지 않을 수도 있다. 정확히 한 주기가 더 걸렸다고 하려면 이후의 반영과 쓰기까지 알아야 한다. [11편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update)에서 이 문제로 돌아온다.
 
-지금은 시간에 관한 주장 옆에 네 가지를 적어 두자. 어떤 표본을 잡았고, 언제부터 읽을 수 있었으며, 어느 쓰기에 쓰였고, 어떤 하드웨어 이벤트에서 그 값을 받을 수 있었는가? [03편](../03-differential-output)부터는 레그가 하나 더 생긴다. 두 쓰기가 모두 제때 끝나더라도 물리적인 부호 기준은 여전히 필요하다.
+지금은 시간에 관한 주장 옆에 네 가지를 적어 두자. 어떤 표본을 잡았고, 언제부터 읽을 수 있었으며, 어느 쓰기에 쓰였고, 어떤 하드웨어 이벤트에서 그 값을 받을 수 있었는가? [03편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output)부터는 레그가 하나 더 생긴다. 두 쓰기가 모두 제때 끝나더라도 물리적인 부호 기준은 여전히 필요하다.
 
-[실습 안내](../02-sample-to-pwm) · [모델](../02-sample-to-pwm/src/timeline.py) · [합성 입력](../02-sample-to-pwm/fixtures) · [단위 테스트](../02-sample-to-pwm/tests/test_timeline.py) · [설계 결정](../02-sample-to-pwm/ADR.md)
+[실습 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/src/timeline.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/fixtures) · [단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/tests/test_timeline.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/ADR.md)

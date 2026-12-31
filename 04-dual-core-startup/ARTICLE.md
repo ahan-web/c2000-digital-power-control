@@ -10,7 +10,7 @@ If I start at the shared entry point, it is tempting to draw two identical arrow
 
 The [TMS320F28377D product description](https://www.ti.com/product/TMS320F28377D) lists two C28x CPUs and two Control Law Accelerators, or CLAs. That makes a symmetric design possible. To show that a particular program uses such a design I would need to account for an executable task, accessible memory, setup and a trigger on each side. A common function call is a good reason to start that search.
 
-After [Part 03](../03-differential-output), we have two output potentials to keep straight. Here there is another pair of objects it would be easy to match by accident. Two processors and two power legs do not imply one processor per leg.
+After [Part 03](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output), we have two output potentials to keep straight. Here there is another pair of objects it would be easy to match by accident. Two processors and two power legs do not imply one processor per leg.
 
 ## Which image did I just read?
 
@@ -36,7 +36,7 @@ In static review I could follow early section copies before the C runtime handof
 
 Next I mark the selected task enables and the source of the request. Several vectors can be assigned even when only a subset of tasks is enabled. A request issued in common startup code still leaves a question on the peer side if I cannot find corresponding task placement and initialization there. I can support the control-side path much further. I cannot infer what an unobserved request did on the other processor.
 
-Even the control-side chain ends short of a valid measurement. A handler could be eligible to execute before the first useful inputs have arrived. [Part 06](../06-cla-sample-pair) will ask whether a voltage and a current collected by separate tasks belong together.
+Even the control-side chain ends short of a valid measurement. A handler could be eligible to execute before the first useful inputs have arrived. [Part 06](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/06-cla-sample-pair) will ask whether a voltage and a current collected by separate tasks belong together.
 
 ## A notification can be true twice
 
@@ -70,6 +70,6 @@ In the third case the vector is registered and the peer is current, but local en
 
 A useful extra experiment is to move the good announcement after consumption. All the right names remain in the file. The first attempted use still fails with `peer not ready`. This is the advantage of checking a prefix of the trace at each use instead of comparing inventories at the end.
 
-The exercise stops at permission to consume. It cannot show that a timer fired, that a first pair of samples was valid, that a gate was enabled or that current flowed. My answer to the opening question is correspondingly narrow. CPU1 is where I can follow the control calculation in the reviewed build structure. To say when that calculation first mattered, I still need a schedule and an input. [Part 05](../05-control-ticks) starts with the schedule.
+The exercise stops at permission to consume. It cannot show that a timer fired, that a first pair of samples was valid, that a gate was enabled or that current flowed. My answer to the opening question is correspondingly narrow. CPU1 is where I can follow the control calculation in the reviewed build structure. To say when that calculation first mattered, I still need a schedule and an input. [Part 05](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/05-control-ticks) starts with the schedule.
 
-[Lab guide](../04-dual-core-startup) · [Model](../04-dual-core-startup/src/startup.py) · [Fixtures](../04-dual-core-startup/fixtures) · [Unit tests](../04-dual-core-startup/tests/test_startup.py) · [Decision record](../04-dual-core-startup/ADR.md)
+[Lab guide](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/src/startup.py) · [Fixtures](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/fixtures) · [Unit tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/tests/test_startup.py) · [Decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/ADR.md)

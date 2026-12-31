@@ -64,4 +64,4 @@ TI의 [디지털 전력 제어 강의 슬라이드 13–17](https://www.ti.com/l
 
 이제 처음의 2 A가 어디에서 왔는지 궁금하다. 10편에서는 안쪽 전류 연산을 그대로 둔 채 지령을 정하는 주체가 바뀐다.
 
-[실습 폴더](../09-current-loop) · [모델](../09-current-loop/src/model.py) · [합성 입력](../09-current-loop/fixtures/step.csv) · [테스트](../09-current-loop/tests/test_model.py) · [설계 결정](../09-current-loop/ADR.md)
+[실습 폴더](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/src/model.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/fixtures/step.csv) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/tests/test_model.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/ADR.md)

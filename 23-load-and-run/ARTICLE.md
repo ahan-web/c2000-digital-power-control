@@ -44,15 +44,15 @@ That gives me a stronger statement than “there was a RAM function.” The buil
 
 ## Two builds can explain the same number
 
-The [host exercise](../23-load-and-run) deliberately gives two maps a plausible explanation for the same program counter, or PC. Every number below is an invented slot in one flat address space. No device addresses or captured samples are involved.
+The [host exercise](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/23-load-and-run) deliberately gives two maps a plausible explanation for the same program counter, or PC. Every number below is an invented slot in one flat address space. No device addresses or captured samples are involved.
 
-In the [sample input](../23-load-and-run/fixtures/sample.json), the selected build is `mixed`. Its entry occupies eight slots beginning at 800 in flash. Its loop occupies twelve slots beginning at 840 for loading and 120 for execution. The inactive `debug` map places the loop directly at 120. If I erase the build name and show you only PC 126, which map would you pick?
+In the [sample input](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/23-load-and-run/fixtures/sample.json), the selected build is `mixed`. Its entry occupies eight slots beginning at 800 in flash. Its loop occupies twelve slots beginning at 840 for loading and 120 for execution. The inactive `debug` map places the loop directly at 120. If I erase the build name and show you only PC 126, which map would you pick?
 
-The first event puts the PC at 802. That fits the flash entry. The second records a completed copy of twelve slots from 840 to 120. The third puts the PC at 126. Subtracting 120 gives an offset of six, inside the run range. The [checker](../23-load-and-run/src/placement.py) reports `PASS selected=mixed loop@ram pc=126`. It looked up the selected map, checked the copy against that map and matched the requested sample. It never searched for a more convenient build.
+The first event puts the PC at 802. That fits the flash entry. The second records a completed copy of twelve slots from 840 to 120. The third puts the PC at 126. Subtracting 120 gives an offset of six, inside the run range. The [checker](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/23-load-and-run/src/placement.py) reports `PASS selected=mixed loop@ram pc=126`. It looked up the selected map, checked the copy against that map and matched the requested sample. It never searched for a more convenient build.
 
 Change the claim to `debug` while keeping the evidence. The result is `FAIL selected=mixed claimed=debug`. There is no arithmetic error in placing 126 inside that other loop. The mistake is identifying the build by the answer I hoped to find.
 
-The [tests](../23-load-and-run/tests/test_placement.py) try two other numbers. Slot 132 is the first slot beyond the run interval. Slot 846 has the right offset in the load image. Neither matches a run range. Another test puts the sample ahead of the copy. The final contents might look fine if I examined them later, but that later observation cannot explain the earlier fetch.
+The [tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/23-load-and-run/tests/test_placement.py) try two other numbers. Slot 132 is the first slot beyond the run interval. Slot 846 has the right offset in the load image. Neither matches a run range. Another test puts the sample ahead of the copy. The final contents might look fine if I examined them later, but that later observation cannot explain the earlier fetch.
 
 ## What I would spend RAM on
 

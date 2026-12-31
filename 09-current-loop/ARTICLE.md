@@ -64,4 +64,4 @@ If I use 45° as an illustrative minimum, the first calculation passes and the d
 
 The next thing I want to know about the 2 A row is who supplied it. In part 10 the answer changes while the inner current calculation stays in place.
 
-[Lab](../09-current-loop) · [Model](../09-current-loop/src/model.py) · [Fixture](../09-current-loop/fixtures/step.csv) · [Tests](../09-current-loop/tests/test_model.py) · [Decision](../09-current-loop/ADR.md)
+[Lab](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/src/model.py) · [Fixture](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/fixtures/step.csv) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/tests/test_model.py) · [Decision](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/ADR.md)

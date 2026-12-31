@@ -67,4 +67,4 @@ C 비트필드를 겹쳐 읽으면 추출 코드는 짧아진다. 대신 특정 
 
 디코더가 한 카운트를 보존해도 아날로그 입력에 관한 질문이 남는다. 취득이 끝나는 순간 입력은 목표 전압에 얼마나 가까이 갔을까? 29편에서는 열여덟 비트가 모두 제자리에 있어도 표본을 신뢰하기 어려운 경우를 살펴본다.
 
-[실습 안내](../28-sar-decoding) · [모델](../28-sar-decoding/src/decode.py) · [합성 입력](../28-sar-decoding/fixtures/decode.csv) · [단위테스트](../28-sar-decoding/tests/test_decode.py) · [설계 결정](../28-sar-decoding/ADR.md)
+[실습 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding/src/decode.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding/fixtures/decode.csv) · [단위테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding/tests/test_decode.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding/ADR.md)

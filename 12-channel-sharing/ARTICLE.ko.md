@@ -56,4 +56,4 @@ TI의 [디지털 전력 제어 입문 자료의 슬라이드 7–12](https://www
 
 4 A라는 보고값은 그 안에 무엇이 들어 있는지 알 때 유용하다. 세 질문에 답할 수 있을 때까지 부호를 포함한 총지령, 두 채널의 지령과 한도, 각각의 측정 전류, 표본 시각, 펄스 구간을 함께 보관하겠다. 13편에서는 그보다 앞단에서 나오는 또 하나의 짧은 정보인 명령 응답을 살펴본다.
 
-[실습 폴더](../12-channel-sharing) · [모델](../12-channel-sharing/src/model.py) · [합성 입력](../12-channel-sharing/fixtures/sharing.csv) · [테스트](../12-channel-sharing/tests/test_model.py) · [설계 결정](../12-channel-sharing/ADR.md)
+[실습 폴더](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/12-channel-sharing) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/12-channel-sharing/src/model.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/12-channel-sharing/fixtures/sharing.csv) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/12-channel-sharing/tests/test_model.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/12-channel-sharing/ADR.md)

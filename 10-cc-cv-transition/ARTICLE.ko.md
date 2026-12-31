@@ -60,4 +60,4 @@ TI의 [벅 설계 가이드 §5.2, §7.2](https://www.ti.com/lit/ug/tidu986a/tid
 
 내부 이벤트, 화면의 모드, 선택된 전류는 서로 다른 관측값이다. 표식을 쓰고 통지를 보내는 코드 경로를 찾았어도 수신 측이 언제 몇 번 받았는지는 알 수 없다. 실습은 내부 이벤트만 기록한다. 11편에서는 지령을 올바르게 골라도 비교값을 쓰고 실제로 사용하기까지 기다려야 하는 시간을 다룬다.
 
-[실습 폴더](../10-cc-cv-transition) · [모델](../10-cc-cv-transition/src/model.py) · [합성 입력](../10-cc-cv-transition/fixtures/steps.csv) · [테스트](../10-cc-cv-transition/tests/test_model.py) · [설계 결정](../10-cc-cv-transition/ADR.md)
+[실습 폴더](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition/src/model.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition/fixtures/steps.csv) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition/tests/test_model.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition/ADR.md)

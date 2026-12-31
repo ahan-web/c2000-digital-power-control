@@ -12,7 +12,7 @@
 
 ## 설명이 잘 안 되는 관찰에서 시작한다
 
-대표작인 [15편](../15-stale-reference)의 주제는 전환 뒤에도 남은 이전 기준값이다. 당시 기록에는 여러 지점의 값을 비교하고 전환을 반복하면서 중간 단계의 값이 남는 경우를 좁혀 간 흔적이 있다. 정적 검토에서도 목표값이 다르면 다시 쓰는 조건문을 볼 수 있었다. 이들을 하나의 검증된 변경 이력으로 연결하거나 현장의 문제가 해결됐다고 말할 근거는 없다.
+대표작인 [15편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/15-stale-reference)의 주제는 전환 뒤에도 남은 이전 기준값이다. 당시 기록에는 여러 지점의 값을 비교하고 전환을 반복하면서 중간 단계의 값이 남는 경우를 좁혀 간 흔적이 있다. 정적 검토에서도 목표값이 다르면 다시 쓰는 조건문을 볼 수 있었다. 이들을 하나의 검증된 변경 이력으로 연결하거나 현장의 문제가 해결됐다고 말할 근거는 없다.
 
 그 빈틈을 합성 실습의 질문으로 바꿨다. 같은 명령을 가리키는 기록이 세 개 있다고 하자. 호스트는 응답을 받았다. 상대 프로세서도 수신을 확인했다. 다음으로 제어 연산이 가능한 틱에는 여전히 이전 기준값이 쓰였다. 셋 다 정확한 기록일 수 있다. 새 요청이 어디까지 전달됐고 어느 지점부터 그 요청임을 식별할 수 없는지 찾는 편이 유용하다.
 
@@ -24,7 +24,7 @@
 
 실습에서는 버스와 기준점을 공유하는 이상적인 평균 전압원 두 개를 둔다. 그 사이에 인덕턴스 L과 저항 R, 배터리 기전력 E를 직렬로 놓고 양방향 전류를 허용한다. 배터리 양극으로 들어가는 전류가 양수다. 양극 쪽을 A, 음극 쪽을 B라 하면 `vΔ ≈ (dA − dB) × Vbus`, `L × di/dt = vΔ − E − R × i`가 된다.
 
-[03편](../03-differential-output)의 가상 정상상태 두 개에서는 똑같은 양의 전압차 4 V에서 각각 +0.5 A와 −0.5 A가 나온다. 전압차의 부호를 뒤집지 않고도 전류 방향이 달라진다. 지금 흐르는 전류 방향과 그 기울기도 구분해야 한다. 나중에 정지 요청을 다룰 때 다시 필요한 구분이다.
+[03편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output)의 가상 정상상태 두 개에서는 똑같은 양의 전압차 4 V에서 각각 +0.5 A와 −0.5 A가 나온다. 전압차의 부호를 뒤집지 않고도 전류 방향이 달라진다. 지금 흐르는 전류 방향과 그 기울기도 구분해야 한다. 나중에 정지 요청을 다룰 때 다시 필요한 구분이다.
 
 ## 표본 하나를 따라간다
 
@@ -89,40 +89,40 @@ CPU2 감시 또는 오류 수신 → 오류 상태
 
 | 편 | 주제 | 확인할 것 |
 | --- | --- | --- |
-| 01 | [벅이 제어하는 양](../01-buck-basics) | 정상상태 유도 |
-| 02 | [표본에서 PWM까지](../02-sample-to-pwm) | 읽기와 쓰기 여유 |
-| 03 | [차동 출력](../03-differential-output) | 전류 부호 규약 |
-| 04 | [두 코어 기동](../04-dual-core-startup) | 실행 가능한 루프 |
-| 05 | [제어 틱](../05-control-ticks) | 채널별 실행 횟수 |
-| 06 | [CLA 표본 쌍](../06-cla-sample-pair) | 표본 나이 비교 |
-| 07 | [측정 보정](../07-measurement-calibration) | 물리 단위 복원 |
-| 08 | [필터 지연](../08-filter-delay) | 전환 구간의 계단 응답 |
-| 09 | [전류 루프](../09-current-loop) | 비례항의 위치 |
-| 10 | [정전류에서 정전압으로](../10-cc-cv-transition) | 전류 기준 결정 주체 |
-| 11 | [PWM 갱신](../11-pwm-update) | 반영 주기 식별 |
-| 12 | [채널 분배](../12-channel-sharing) | 합계와 개별 루프 |
-| 13 | [호스트 명령](../13-host-command) | 응답의 의미 |
-| 14 | [IPC 소유권](../14-ipc-ownership) | 버퍼 반환 시점 |
-| 15 | [이전 기준이 남은 이유](../15-stale-reference) | 처음 어긋난 지점 |
-| 16 | [원격 측정](../16-telemetry) | 표시값의 출처 |
-| 17 | [고장 대응](../17-fault-response) | 검출과 정지 구분 |
-| 18 | [한 주기 복원](../18-cycle-reconstruction) | 경로별 근거 연결 |
-| 19 | [COFF에서 EABI로](../19-coff-to-eabi) | 바이너리 호환 전제 |
-| 20 | [C28x와 옥텟](../20-c28x-octets) | 전송 단위 계산 |
-| 21 | [주변장치 소유권](../21-peripheral-ownership) | 프로세서 역할 재배정 |
-| 22 | [이더넷 업데이트](../22-ethernet-update) | 수신과 승인 구분 |
-| 23 | [적재와 실행](../23-load-and-run) | 실행 위치 확인 |
-| 24 | [플래시 실행](../24-flash-execution) | 기록 중 실행 의존성 |
-| 25 | [두 코어 복구](../25-dual-core-recovery) | 이미지 조합 검토 |
-| 26 | [션트 전류](../26-shunt-current) | 이득과 극성 추적 |
-| 27 | [전압 측정](../27-voltage-sensing) | 측정 지점 식별 |
-| 28 | [SAR 코드 복원](../28-sar-decoding) | 18비트 예제 복원 |
-| 29 | [정착 오차](../29-settling-error) | 오차 예산 계산 |
-| 30 | [연산 가속기](../30-math-accelerators) | 마감과 비교 |
-| 31 | [하드웨어 트립](../31-hardware-trip) | 가능한 차단 경로 |
-| 32 | [실시간 디버깅](../32-real-time-debug) | 관찰의 한계 |
-| 33 | [역직렬 MOSFET](../33-back-to-back-mosfets) | 양극성 경로 검토 |
-| 34 | [파손 분석](../34-failure-analysis) | 근거와 원인 구분 |
+| 01 | [벅이 제어하는 양](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics) | 정상상태 유도 |
+| 02 | [표본에서 PWM까지](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm) | 읽기와 쓰기 여유 |
+| 03 | [차동 출력](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output) | 전류 부호 규약 |
+| 04 | [두 코어 기동](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup) | 실행 가능한 루프 |
+| 05 | [제어 틱](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/05-control-ticks) | 채널별 실행 횟수 |
+| 06 | [CLA 표본 쌍](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/06-cla-sample-pair) | 표본 나이 비교 |
+| 07 | [측정 보정](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/07-measurement-calibration) | 물리 단위 복원 |
+| 08 | [필터 지연](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/08-filter-delay) | 전환 구간의 계단 응답 |
+| 09 | [전류 루프](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop) | 비례항의 위치 |
+| 10 | [정전류에서 정전압으로](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition) | 전류 기준 결정 주체 |
+| 11 | [PWM 갱신](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update) | 반영 주기 식별 |
+| 12 | [채널 분배](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/12-channel-sharing) | 합계와 개별 루프 |
+| 13 | [호스트 명령](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/13-host-command) | 응답의 의미 |
+| 14 | [IPC 소유권](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/14-ipc-ownership) | 버퍼 반환 시점 |
+| 15 | [이전 기준이 남은 이유](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/15-stale-reference) | 처음 어긋난 지점 |
+| 16 | [원격 측정](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/16-telemetry) | 표시값의 출처 |
+| 17 | [고장 대응](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/17-fault-response) | 검출과 정지 구분 |
+| 18 | [한 주기 복원](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/18-cycle-reconstruction) | 경로별 근거 연결 |
+| 19 | [COFF에서 EABI로](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi) | 바이너리 호환 전제 |
+| 20 | [C28x와 옥텟](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets) | 전송 단위 계산 |
+| 21 | [주변장치 소유권](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership) | 프로세서 역할 재배정 |
+| 22 | [이더넷 업데이트](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update) | 수신과 승인 구분 |
+| 23 | [적재와 실행](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/23-load-and-run) | 실행 위치 확인 |
+| 24 | [플래시 실행](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/24-flash-execution) | 기록 중 실행 의존성 |
+| 25 | [두 코어 복구](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/25-dual-core-recovery) | 이미지 조합 검토 |
+| 26 | [션트 전류](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/26-shunt-current) | 이득과 극성 추적 |
+| 27 | [전압 측정](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing) | 측정 지점 식별 |
+| 28 | [SAR 코드 복원](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding) | 18비트 예제 복원 |
+| 29 | [정착 오차](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/29-settling-error) | 오차 예산 계산 |
+| 30 | [연산 가속기](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/30-math-accelerators) | 마감과 비교 |
+| 31 | [하드웨어 트립](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/31-hardware-trip) | 가능한 차단 경로 |
+| 32 | [실시간 디버깅](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/32-real-time-debug) | 관찰의 한계 |
+| 33 | [역직렬 MOSFET](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/33-back-to-back-mosfets) | 양극성 경로 검토 |
+| 34 | [파손 분석](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/34-failure-analysis) | 근거와 원인 구분 |
 
 ## 주장 옆에 근거를 남긴다
 
@@ -130,4 +130,4 @@ CPU2 감시 또는 오류 수신 → 오류 상태
 
 PC 실습은 정상 입력으로 시작해 한 가지 전제를 바꾸고 거부 사유를 읽어 보자. 실습 수치는 모두 합성값이다. 보드나 전원, 펌웨어 도구는 필요 없다. 한 지점에서는 똑같이 보이다가 다음 지점에서 달라지는 두 행을 나란히 남기는 것이 가장 유용할 때가 많다.
 
-[읽기 안내](../00-overview) · [구성 결정](../00-overview/ADR.md)
+[읽기 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/00-overview) · [구성 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/00-overview/ADR.md)

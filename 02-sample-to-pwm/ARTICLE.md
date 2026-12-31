@@ -10,7 +10,7 @@ The best-looking write margin in this exercise belongs to the run I would discar
 
 That contradiction is useful when reading a digital power example. An interrupt is a convenient place to start a stopwatch. It is a poor substitute for either end of the interval we care about. The analog input was already doing something before the handler began, and the output can remain unchanged long after the handler returns.
 
-[Part 01](../01-buck-basics) followed a duty request through an ideal buck. Here I want to attach a sample to that request. All ticks below are invented and share one clock. They have no conversion to a particular device’s microseconds.
+[Part 01](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics) followed a duty request through an ideal buck. Here I want to attach a sample to that request. All ticks below are invented and share one clock. They have no conversion to a particular device’s microseconds.
 
 ## The first timestamp belongs to a request
 
@@ -63,8 +63,8 @@ The late file preserves the valid read at 15 and places the write at 30. The res
 
 In a scratch copy, move only the late write to 29. The trace passes with one tick left. Now move the read back to 12 and the write out to 31. Both complaints should appear. A checker that stops after the first negative margin would leave the second defect waiting for another round of debugging.
 
-In a repeating system a missed transfer can leave an older compare active. A later write might even replace the pending value before it ever takes effect. Counting exactly one extra cycle of delay requires more information about subsequent loads and writes. [Part 11](../11-pwm-update) returns to that question.
+In a repeating system a missed transfer can leave an older compare active. A later write might even replace the pending value before it ever takes effect. Counting exactly one extra cycle of delay requires more information about subsequent loads and writes. [Part 11](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update) returns to that question.
 
-For now I would keep four names beside every timing claim. Which sample was held, when was it first readable, which write used it and which hardware event could accept it? [Part 03](../03-differential-output) adds a second leg. Even a perfectly timed pair of writes still needs a physical sign convention.
+For now I would keep four names beside every timing claim. Which sample was held, when was it first readable, which write used it and which hardware event could accept it? [Part 03](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output) adds a second leg. Even a perfectly timed pair of writes still needs a physical sign convention.
 
-[Lab guide](../02-sample-to-pwm) · [Model](../02-sample-to-pwm/src/timeline.py) · [Fixtures](../02-sample-to-pwm/fixtures) · [Unit tests](../02-sample-to-pwm/tests/test_timeline.py) · [Decision record](../02-sample-to-pwm/ADR.md)
+[Lab guide](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/src/timeline.py) · [Fixtures](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/fixtures) · [Unit tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/tests/test_timeline.py) · [Decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/ADR.md)

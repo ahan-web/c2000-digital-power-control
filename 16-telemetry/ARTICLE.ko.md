@@ -52,4 +52,4 @@ TI의 [F2837xD 기술 참조 매뉴얼 SPRUHM8K §7.6](https://www.ti.com/lit/ug
 
 여기까지 확인한 범위는 명확하다. 작은 표시 오차는 표시 알고리즘의 결과다. 전체 표를 보면 가상 사례에서 표본으로 남은 피드백을 평가할 수 있다. 센서의 정확도나 표본 사이에 흐른 전류는 여전히 알 수 없다. 잔잔해 보이는 그래프 옆에 오류가 떴다면 다음 질문은 어떤 관측이 그 판정을 일으켰고 그 뒤 무엇이 달라졌느냐다. 17편에서 그 경로를 따라간다.
 
-[실습](../16-telemetry) · [모델](../16-telemetry/src/telemetry.py) · [입력표](../16-telemetry/fixtures) · [테스트](../16-telemetry/tests/test_telemetry.py) · [설계 결정](../16-telemetry/ADR.md)
+[실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/16-telemetry) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/16-telemetry/src/telemetry.py) · [입력표](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/16-telemetry/fixtures) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/16-telemetry/tests/test_telemetry.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/16-telemetry/ADR.md)

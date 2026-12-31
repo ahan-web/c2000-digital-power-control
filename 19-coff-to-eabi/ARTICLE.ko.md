@@ -64,4 +64,4 @@ CPU2 buffer unplaced=.bss
 
 목록이 전부 통과해도 질문이 셋 남는다. 메시지의 다음 필드가 수신자가 예상한 위치에 있는가? 그 메시지를 전달할 주변장치는 어느 프로세서가 맡는가? 기동 코드가 링크된 코드를 실행 주소에 옮기는가? 20·21·23편에서 차례로 살펴본다. 링커가 끝났다는 한 줄로는 어느 것도 답하기 어렵다.
 
-[실습](../19-coff-to-eabi) · [설계 결정](../19-coff-to-eabi/ADR.md) · [모델](../19-coff-to-eabi/src/audit.py) · [결함 입력](../19-coff-to-eabi/fixtures/mixed.csv) · [테스트](../19-coff-to-eabi/tests/test_audit.py)
+[실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi/ADR.md) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi/src/audit.py) · [결함 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi/fixtures/mixed.csv) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi/tests/test_audit.py)

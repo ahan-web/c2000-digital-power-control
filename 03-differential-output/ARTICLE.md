@@ -10,7 +10,7 @@ When I describe a battery connected between two buck outputs, the first sketch p
 
 My recollection is of two buck outputs serving opposite battery terminals, supplied from an upstream inverter stage. In the control code I can identify a pair of PWM modules for a logical channel, a baseline duty on one leg and a limited adjustment on the other. Charge and discharge requests also carry different current signs. These observations fit a useful teaching model. They leave open the actual pin-to-terminal mapping, isolation, shared reference and reverse power path.
 
-The numbers below belong entirely to that model. [Part 01](../01-buck-basics) gives the single-buck approximation. [Part 02](../02-sample-to-pwm) explains why I also need to know whether the two duties describe the same interval.
+The numbers below belong entirely to that model. [Part 01](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics) gives the single-buck approximation. [Part 02](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm) explains why I also need to know whether the two duties describe the same interval.
 
 ## Decide what each voltage measures
 
@@ -71,7 +71,7 @@ I keep three columns in a review even when each appears to say “positive.”
 | Model current | Arrow into the positive terminal | Whether the assumed path exists |
 | Reported current | Sensor orientation, gain and offset | Independent polarity evidence |
 
-A signed command in source is useful evidence for the first column of a trace. It cannot calibrate a sensor by itself. [Part 26](../26-shunt-current) takes up that separate problem.
+A signed command in source is useful evidence for the first column of a trace. It cannot calibrate a sensor by itself. [Part 26](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/26-shunt-current) takes up that separate problem.
 
 ## Why hold one leg fixed?
 
@@ -79,8 +79,8 @@ For a requested difference, solving `dA = dB + vΔ / Vbus` is convenient. With B
 
 Another option is to center both duties around a chosen common level and split the correction. That adds two limit checks and a timing obligation. Imagine moving from the high row to the shift row. If the new A becomes active while B still holds its old value, the temporary difference is 6 V. If B changes first it is 2 V. Either intermediate pair departs from the intended 4 V. This is an arithmetic counterexample to assuming that two acceptable endpoints guarantee an acceptable transition. It says nothing about whether that skew occurred in hardware.
 
-TI’s [single-buck guide](https://www.ti.com/lit/ug/tidu986a/tidu986a.pdf) gives a useful reference for one output. Two complementary gate signals within a leg, two interleaved phases feeding one output, two terminal potentials and two logical channels operating in parallel represent four different design questions. Counting PWM signals cannot resolve them. [Part 12](../12-channel-sharing) covers sharing across channels.
+TI’s [single-buck guide](https://www.ti.com/lit/ug/tidu986a/tidu986a.pdf) gives a useful reference for one output. Two complementary gate signals within a leg, two interleaved phases feeding one output, two terminal potentials and two logical channels operating in parallel represent four different design questions. Counting PWM signals cannot resolve them. [Part 12](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/12-channel-sharing) covers sharing across channels.
 
 Finally, negative current at positive E means the ideal battery source delivers power under our sign convention. The model has no description of an upstream sink, storage, dissipation or connection to a grid. I can defend the current sign in the table. I cannot follow the energy beyond the boundary I drew.
 
-[Lab guide](../03-differential-output) · [Model](../03-differential-output/src/difference.py) · [Fixtures](../03-differential-output/fixtures) · [Unit tests](../03-differential-output/tests/test_difference.py) · [Decision record](../03-differential-output/ADR.md)
+[Lab guide](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/src/difference.py) · [Fixtures](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/fixtures) · [Unit tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/tests/test_difference.py) · [Decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/ADR.md)
