@@ -4,6 +4,31 @@
 
 Digital Power Control on the TMS320F28377D · 27
 
+## Host C11 lab · Preserve the first wrong decision
+
+[Source](src/voltage.c) · [Types](src/voltage.h) · [Tests](tests/test_voltage.c)
+
+Lead resistance raises the first two readings by 60 mV without changing the decision. At tick 2 the feedback crosses 4200 mV early. Agreement at tick 3 leaves that first failure intact.
+
+Run this block here on a Unix-like host with C11, 16- and 32-bit integer types and NaN support. The C program embeds the synthetic inputs as typed records. Python reads the editable fixtures separately.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-27.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"             # exit 0, first_failure=none
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"        # silent on success, exit 0
+    "$out/lab" --fault     # exit 1, early-CV at tick 2, first_failure=2
+)
+```
+
+All four rows are covered for clean, lead (`--fault`) and `lift` as in Python. Row indices are the consecutive ticks here. The C input uses integer milliohms, so 60 means 0.06 Ω. Both taps are known in this model. A single C28x ADC result cannot establish both tap limits, and the host uses NaN for unavailable feedback.
+
+## Python exercise
+
 Each [row](fixtures/voltage.csv) supplies a tick, two battery potentials in mV and a current in mA. [The comparator](src/voltage.py) uses positive current for charge into the positive terminal. [Tests](tests/test_voltage.py) check equality, common shifts, distinct range guards and an error that leaves the comparator unchanged.
 
 The synthetic front end accepts both taps in 0–8000 mV, their average in 1000–6000 mV and output in 200–3100 mV. ADC input must be in 0–3000 mV. All limits are inclusive. Use output = 500 + 0.5 × tap difference, then undo the transformation exactly. Compare each result to the charging boundary of 4200 mV with equality included.

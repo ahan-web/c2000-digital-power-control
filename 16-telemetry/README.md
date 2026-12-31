@@ -2,6 +2,29 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](README.md) · [ADR](ADR.md)
 
+## C11 host lab
+
+[Implementation](src/telemetry.c) · [Record types](src/telemetry.h) · [Tests](tests/test_telemetry.c)
+
+The C audit integrates signed current and power before smoothing. It tracks display error in units of 2⁻⁴⁰ A, enough for 20 successive divisions by four. Changing the observed target resets that error. The default square wave gives `4C,32J` and exits 0. With `--fault`, alternating errors preserve both totals but give `peak_A=1/0.250` and `FAIL hidden-error` (exit 1).
+
+The typed examples cover all three Python CSV cases, including the dropped report. Python accepts longer traces and uses fractions. C limits each trace to 20 intervals with signed 32-bit endpoints in seconds and signed 16-bit A and V. Host arithmetic costs and struct layout say nothing about execution on a C28x with 16-bit C bytes.
+
+Run from this directory. The tests exit 0 silently on success.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-16.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
 ## What the table means
 
 All fields are integers. Intervals must be contiguous with positive duration. Each row describes a left-closed, right-open interval in seconds on one channel. Integer amperes are positive into the positive battery terminal. Voltage is in volts. The voltage and feedback remain constant over each interval. The first report must arrive. A zero in `sent` drops only the report. The full table supplies the end time and the hidden reference, neither of which a receiver can infer from a missing message alone.

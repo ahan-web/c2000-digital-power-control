@@ -2,6 +2,31 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host exercise
+
+[Source](src/filter.c) · [Types](src/filter.h) · [Tests](tests/test_filter.c)
+
+Count reports after the read. At update 2 the default selects 2 A and reaches half the step one update later. With `--fault` the window takes low-pass outputs, giving `FAIL n=2 expected=2 got=1 A` and a two-update delay. Try `--fixed-gain` for unchanged feedback and a final sum of 4.8359375 (exit 0).
+
+C and Python agree in all three modes on eight readings each, including the selected feedback, sum, crossing and verdict. The C trace holds at most eight updates with one step marker and rejects any earlier crossing. Host floating-point results and update counts give no C28x execution time or closed-loop response.
+
+Run here with the built-in synthetic records, without Python or an SDK. Use a host with binary64 doubles. Compare the results with the [fixtures](fixtures/) and Python runs below. The default and tests exit 0. The last command intentionally exits 1.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-08.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
+## Python reference
+
 Run Python 3.8+ with the standard library from this directory. No plant, board or real clock is involved.
 
 ```sh

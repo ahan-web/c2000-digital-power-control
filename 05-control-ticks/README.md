@@ -2,6 +2,31 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host exercise
+
+[Source](src/ticks.c) · [Types](src/ticks.h) · [Tests](tests/test_ticks.c)
+
+Keep the original slot number when a visit disappears. Both channels normally show six visits and 24 µs gaps. With `--fault`, expect `missing slot=4 channel=X` and a 48 µs gap. The tests also delay one visit while the mean stays at 24 µs.
+
+C and Python agree across both traces on counts, means, maxima, missing slots and abnormal gaps. C summarizes invalid rows and timestamp offsets as counts. The fixed 12-slot schedule uses signed microseconds and widened differences. C28x timer rollover, interrupt latency and recorder loss are outside the model.
+
+Run here with the built-in synthetic records, without Python or an SDK. Use a host with 32-bit and 64-bit exact-width integers. Compare the results with the [fixtures](fixtures/) and Python runs below. The default and tests exit 0. The last command intentionally exits 1.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-05.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
+## Python reference
+
 Use Python 3.8+ and its standard library in this directory. All timestamps are invented. No target or data capture is involved.
 
 ```sh

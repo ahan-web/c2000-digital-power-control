@@ -2,6 +2,29 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host lab
+
+[Implementation](src/octets.c) · [Record types](src/octets.h) · [Tests](tests/test_octets.c)
+
+Compare a direct big-endian encoding and a three-word split against literal octets. The three Python reference vectors each give `words=3 octets=6` (exit 0). With `--fault`, the two typed bug vectors report `sent=3 expected=6 octets` and `double_tag_offset=4 expected=8 octets` (exit 1). Only the separate packed double probe changes width with the modeled ABI.
+
+Use a host with 8-bit C bytes, IEEE binary32 float and binary64 double, each in the byte order of its matching unsigned integer. Supply finite currents exactly representable in binary32. A C28x C byte is 16 bits. This host exercise models word splitting explicitly and makes no prediction about native struct padding.
+
+Run from this directory. The tests exit 0 silently on success.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-20.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
 Each row checks two separate records. `amps` is exactly representable in binary32 and positive into the battery’s positive terminal. `tag` is hexadecimal. `hex` is an independent big-endian reference for binary32 followed by a 16-bit tag. `sent_octets` counts that wire record. In the second record only, `abi` selects the width of a plain double and `tag_offset` is the zero-based octet position immediately after it.
 
 ## Reproduce

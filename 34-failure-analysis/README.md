@@ -2,6 +2,31 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md) · [Model](src/check.py) · [Tests](tests/test_check.py)
 
+## C11 host exercise
+
+[Source](src/window.c) · [Record types](src/window.h) · [C tests](tests/test_window.c)
+
+Validate the entire window before returning a first sampled violation. The signed current check covers both polarities without negating the most negative integer. Simultaneous markers survive as a tie. Even a bad tail invalidates a plausible earlier hit.
+
+Run from this directory with a C11 compiler. The examples use the synthetic records directly and need no Python or device SDK.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-34.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault  # expected exit 1
+)
+```
+
+Expect `I@2` for A, `V@1` for B and `PASS`. The fault clears A’s range flag at slot 2. A becomes unknown with `sensor out of range`, while B still reports `V@1`. The normal run and the C tests both exit 0.
+
+Findings and rejection reasons matched Python for normal, clipped, clock, gap and screen. Python groups the CSV by case. C takes one pre-grouped window per call, with 32-bit quantities, an explicit numeric decode error flag and ASCII terminal markers. As in Python, “display-only evidence” flags any display row, even in a mixed window. This host analysis assumes captured data and implements no C28x logging or protection. It cannot identify a physical cause.
+
 ## Scope and input
 
 Group records by case in file order. Each case must start at slot 0, advance by one, contain synchronized in-range records and end with a single terminal marker. Screen samples are insufficient. All quantities are invented integers. The final field uses a dash until the terminal row, which requires a nonempty marker. Positive current enters the positive battery terminal. The markers are absolute current at least 6 and voltage at least 8 in arbitrary units. Coincident violations share a slot. Command and applied are version tags. Trip, gate and halt provide context only.

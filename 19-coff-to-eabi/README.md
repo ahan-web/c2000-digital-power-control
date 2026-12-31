@@ -2,6 +2,29 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host lab
+
+[Implementation](src/inventory.c) · [Record types](src/inventory.h) · [Tests](tests/test_inventory.c)
+
+The C review counts entry and runtime units per image. It looks up each reference in that image alone and preserves exact names such as `_boot`. The clean inventory prints `PASS CPU1 CPU2 EABI inventories` (exit 0). With `--fault`, look for three independent findings, `abi=COFF`, `unresolved=_serve` and `unplaced=.bss` (exit 1).
+
+Both Python CSV inventories have typed C equivalents. The small host model scans the table for each symbol and borrows valid strings for the call. It reads no C28x object files and makes no claim about the target link or startup.
+
+Run from this directory. The tests exit 0 silently on success.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-19.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
 Each CSV stands in for both a build inventory and a simplified map. One selected unit per row declares one unique definition, zero or more space-separated references, an output section and a region label. An `entry` row names the chosen entry definition. The exercise requires exactly one entry and one runtime representative per core. `ROM` and `RAM` are abstract region labels.
 
 ## Reproduce

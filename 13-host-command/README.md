@@ -4,6 +4,31 @@ Digital Power Control on the TMS320F28377D · Part 13
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host lab
+
+[Source](src/stream.c) · [Types](src/stream.h) · [Tests](tests/test_stream.c)
+
+Feed ASCII spans without retaining the caller’s buffer. Keep the partial frame and record both accepted commands and damage across read boundaries.
+
+Run from this directory. The C example embeds synthetic inputs and needs no Python or SDK.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-13.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
+Expect `PA,PB,GO` and `PASS complete frames`. The damaged reads still admit `PB,GO` and report `FAIL truncated,checksum`. The example and tests exit 0 on success. The final command intentionally exits 1.
+
+Commands and errors matched Python for both fixtures as supplied, joined, character by character and at every single cut. The C tests check regrouping. Each log holds 16 entries and overflow stops parsing. This ASCII host model assumes one character per input element. A C28x port must handle 16-bit addressable units and unpack wire octets explicitly.
+
 ## Run locally
 
 Use Python 3.8 or later with the standard library. Run each command separately from this directory. All inputs are synthetic. No hardware is involved.

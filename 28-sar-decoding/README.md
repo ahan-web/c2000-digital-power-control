@@ -4,6 +4,31 @@
 
 Digital Power Control on the TMS320F28377D · 28
 
+## Host C11 lab · Test the low bits and the sign boundary
+
+[Source](src/decode.c) · [Types](src/decode.h) · [Tests](tests/test_decode.c)
+
+The decoder validates two input words before shifting an unsigned 32-bit value. Clearing both low bits still preserves zero and the negative endpoint. Try the adjacent counts to see what disappeared.
+
+Run this block here on a Unix-like host with C11 and 16- and 32-bit integer types. The C program embeds the synthetic inputs as typed records. Python reads the editable fixtures separately.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-28.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"             # exit 0, mismatches=0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"        # silent on success, exit 0
+    "$out/lab" --fault     # exit 1, one expected=1 got=0, mismatches=6
+)
+```
+
+All eight Python vectors are covered for clean, truncate (`--fault`), `shift`, `swap` and `offset`. The test also reconstructs all 262144 signed counts. On C28x a C byte and an unsigned int have 16 bits. Widen before shifting by 16. The records describe logical words only and omit receiver timing and alignment.
+
+## Python exercise
+
 [Input vectors](fixtures/decode.csv) contain two hexadecimal 16-bit integers and an independent decimal answer. The [decoder](src/decode.py) expects a synthetic first word with status A in bits 15–12, zeros in 11–2 and payload bits 17–16 in 1–0. The second word holds bits 15–0 of the payload. Interpret the result as 18-bit two's complement. Require exact equality for every vector.
 
 [Tests](tests/test_decode.py) also exercise all 262144 signed counts by constructing words with division and remainder. The decoder reconstructs them using masks and shifts.

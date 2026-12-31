@@ -2,6 +2,31 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host exercise
+
+[Source](src/pairs.c) · [Types](src/pairs.h) · [Tests](tests/test_pairs.c)
+
+Pop both heads before checking either one. The matched run publishes two pairs with 2 and 3 µs skew. With `--fault`, expect `rejected=5` from a stall, repeated generation, wrong channel, excess skew and expired voltage. A rejection never advances the published generation.
+
+C and Python agree across both traces on all eight decisions, reported ages, skew and first failures. C owns two slots per queue and stops on overflow. Requests use X or Y and unsigned 32-bit generations and times without wrap. C28x and CLA shared-memory coherence and task timing require separate evidence.
+
+Run here with the built-in synthetic records, without Python or an SDK. Use a host with exact-width 32-bit integers. Compare the results with the [fixtures](fixtures/) and Python runs below. The default and tests exit 0. The last command intentionally exits 1.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-06.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
+## Python reference
+
 From this directory use Python 3.8+ with the standard library. The queue entries are synthetic metadata. There are no peripheral accesses.
 
 ```sh

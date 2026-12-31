@@ -2,6 +2,31 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md) · [Model](src/check.py) · [Tests](tests/test_check.py)
 
+## C11 host exercise
+
+[Source](src/deadline.c) · [Record types](src/deadline.h) · [C tests](tests/test_deadline.c)
+
+Keep the two pre-limit results together. The C replay stores them as signed 32-bit counts of 0.0000001, so the inclusive limiter and the ten-count tolerance are exact. It widens differences and sums to 64 bits. Only reporting uses floating point.
+
+Run from this directory with a C11 compiler. The examples use the synthetic records directly and need no Python or device SDK.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-30.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault  # expected exit 1
+)
+```
+
+Expect `PASS` with minimum trial slack 4. The fault changes tick 2 from 6 to 11 ticks. The mean still falls from 8.00 to 6.25, but slack reaches −1 and the write fails. The tests also cross the limiter within tolerance. The normal run and the C tests both exit 0.
+
+The C checks matched Python on normal, late and rounding for decisions, means, slack and maximum error. Python reads decimal CSV values. For finite samples C combines issue flags and keeps the first failing tick. A nonfinite result (`INT32_MIN`) ends the review immediately and supersedes earlier errors, as in Python. This host replay measures no C28x execution time and emulates neither its floating-point ABI nor the TMU.
+
 ## Scope and input
 
 Compare the recorded values before limiting. Each fictitious tick number pairs the same input across two paths. Decimal strings are the recorded results, not inputs to a floating-point emulator. The upper limit engages at 0.8 inclusive. Absolute error may reach 0.000001, but the decisions must match. Elapsed times in arbitrary units start at sample availability and end at the compare write. Both paths must finish strictly before the row budget. Slack is budget minus elapsed time.

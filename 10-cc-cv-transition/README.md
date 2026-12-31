@@ -2,6 +2,31 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host lab
+
+[Source](src/takeover.c) · [Types](src/takeover.h) · [Tests](tests/test_takeover.c)
+
+A fresh step gets a 50 mV entry band. Once CV takes over, preload its state and skip integration on that sample. Integer millivolts and microamps keep half-milliamp updates exact.
+
+Run from this directory. The C example embeds synthetic inputs and needs no Python or SDK.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-10.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
+Expect `PASS ownership and reference`. With a cold start at k=2, CV selects −2 A and reports `FAIL k=2 expected CV 2.000 A`. The example and tests exit 0 on success. The final command intentionally exits 1.
+
+Owner, event and signed reference matched Python exactly for all 12 typed rows in normal, reverse, stale and cold runs. Inputs use signed 16-bit mV and mA, with a checked 32-bit state in µA. The host replay assumes consistent steps and models no C28x interrupt timing or battery dynamics.
+
 ## Read the transfer trace
 
 A new step number starts a fresh decision. The input supplies direction, voltage target and sample in volts, signed CC demand in amperes and independently expected owner and selected reference. Positive means charging into the positive terminal. The fixture assumes consistent signs and a fixed direction, target and CC demand within a step. The model does not validate those assumptions. Decimal arithmetic preserves equality at the entry band.

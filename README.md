@@ -77,6 +77,34 @@ C 함수 호출과 인터럽트를 따라갈 수 있다면 [00편의 흐름도 �
 
 ## Run a lab · 실습 실행
 
+### C11 on the host · PC에서 C11 실행
+
+All 34 labs include C source and tests. Start with the delayed write in Part 15. The two policies finish with the same value, so watch what the first tick reads. Across the labs, C uses built-in synthetic records to expose arithmetic, state and buffer ownership. Python lets you edit the input files and replay the reference calculation.
+
+01–34편 모두 C 소스와 테스트를 제공한다. 15편에서는 두 방식의 끝값이 같으므로 첫 번째 틱에서 읽는 값에 주목하자. C에서는 내장한 합성 입력으로 계산과 상태 전이, 버퍼 소유권을 따라간다. 입력 파일을 직접 바꿔 기준 계산을 다시 실행할 때는 Python을 쓸 수 있다.
+
+| Lab / 실습 | C11 | Tests / 시험 |
+| --- | --- | --- |
+| [15 · Stale reference](15-stale-reference/README.md) | [reference.c](15-stale-reference/src/reference.c) | [test_reference.c](15-stale-reference/tests/test_reference.c) |
+| [26 · Signed current](26-shunt-current/README.md) | [shunt.c](26-shunt-current/src/shunt.c) | [test_shunt.c](26-shunt-current/tests/test_shunt.c) |
+| [33 · Conduction paths](33-back-to-back-mosfets/README.md) | [paths.c](33-back-to-back-mosfets/src/paths.c) | [test_paths.c](33-back-to-back-mosfets/tests/test_paths.c) |
+
+Run [check-c.sh](check-c.sh) from the repository root with a Unix shell, `mktemp` and a C11 compiler (`cc` or set `CC`). No Python or device SDK is needed. Each lab builds separately. The script checks exit codes for the normal example (0), injected fault (1) and tests (0), then removes the temporary binaries.
+
+~~~sh
+sh check-c.sh
+~~~
+
+저장소 최상위 폴더에서 위 명령을 실행한다. 각 편의 정상 예제는 0, 결함 예제는 1, 테스트는 0으로 종료해야 한다. 의도적으로 실패하는 예제의 출력도 보인다. 마지막에 `All 34 C11 labs passed.`가 나오면 전체 검사가 끝난다.
+
+Each lab guide describes the synthetic cases compared with Python. These checks cover selected decisions and numeric results. The script runs C alone. In [Part 07](07-measurement-calibration/README.md), C converts each floating field to text and back, while Python uses JSON. Their failure messages can appear in a different order and on different output streams.
+
+The exercises assume a host with 8-bit bytes, exact-width integer types and IEEE binary32 and binary64 arithmetic. [Part 20](20-c28x-octets/README.md) models the 16-bit C28x byte explicitly. Host tests cannot establish target ABI compatibility, interrupt timing or hardware behavior.
+
+편별 안내에서 Python과 대조한 합성 입력과 판정 범위를 확인할 수 있다. 위 스크립트는 C만 실행한다. 07편은 C에서 실수 필드별로 문자열 변환과 복원을 시험하고 Python에서 JSON을 사용한다. 두 구현은 오류를 출력하는 시점과 스트림도 다르다. PC의 8비트 바이트와 C28x의 16비트 바이트 차이는 20편에서 다룬다. 실제 타깃의 ABI와 실행 시간, 하드웨어 동작은 별도 검증이 필요하다.
+
+### Python reference · Python 기준 계산
+
 Use Python 3.9 or later and its standard library. From this repository’s root, run the commands one at a time. First keep the rewrite policy and compare the clean input with the one that adds a delayed write. Then keep the delayed write and switch to the snapshot policy. The [Part 15 lab](15-stale-reference/README.md) gives the full output and assumptions.
 
 Python 3.9 이상과 표준 라이브러리만 사용한다. 저장소 최상위 폴더에서 아래 명령을 한 줄씩 실행한다. 먼저 재대입 방식을 유지한 채 정상 입력과 늦은 쓰기를 추가한 입력을 비교한다. 그다음 늦은 쓰기는 그대로 두고 묶음 교체 방식으로 바꾼다. 전체 출력과 전제는 [15편 실습](15-stale-reference/README.md)에 있다.

@@ -2,6 +2,29 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host lab
+
+[Implementation](src/ownership.c) · [Record types](src/ownership.h) · [Tests](tests/test_ownership.c)
+
+Replay the startup events in order. Each resource retains its own accepted milestones. A successful poll can precede a working interrupt, and later success cannot erase a race. The default gives `PASS sample=CPU2 net=CM` (exit 0). With `--fault`, steps 7, 13 and 17 report duplicate initialization, early access and an empty vector (exit 1).
+
+The typed ready and race traces cover both Python CSV examples. These host events describe one fictional startup. They do not configure a C28x or CM, test interrupt routing or model resets.
+
+Run from this directory. The tests exit 0 silently on success.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-21.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
 Read each CSV in file order. Each row is a reported event for one fictional resource. CPU1 coordinates `pins` and `clock`. CPU2 serves `sample` and CM serves `net`. The service core reports `boot` (online), `buffer` (usable memory), `vector` (handler installed), `init`, `access` (polling) and `irq` (interrupt delivery).
 
 `boot` is a per-resource readiness observation. Both buffer and vector require it. Initialization also requires pins, clock and buffer. Polling requires initialization. An interrupt additionally requires a vector. The trace must demonstrate successful polling and interrupt delivery on both resources.

@@ -4,6 +4,31 @@ Digital Power Control on the TMS320F28377D · Part 15
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host lab
+
+[Source](src/reference.c) · [Types](src/reference.h) · [Tests](tests/test_reference.c)
+
+Replay the same delayed write under two policies. Compare the step, mode and signed target at both reads and loads. Keep the first mismatch even if the last load agrees.
+
+Run from this directory. The C example embeds synthetic inputs and needs no Python or SDK.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-15.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
+Expect `PASS both ticks agree` under snapshot publication. Allowing a retired writer under rewrite gives `FAIL first mismatch t=6 read=A/REST/0`. The example and tests exit 0 on success. The final command intentionally exits 1.
+
+All four typed traces under both policies matched Python on read and load tuples, first mismatch and missing adoption. The fixed sequence uses one-character steps, CC or REST, and 32-bit integer targets. Host structure copies assume coherent publication. They establish no C28x atomicity or PWM timing.
+
 ## Run locally
 
 Use Python 3.8 or later with the standard library. Run each command separately from this directory. All inputs are synthetic. No hardware is involved.

@@ -4,6 +4,31 @@
 
 Digital Power Control on the TMS320F28377D · 29
 
+## Host C11 lab · Follow the residual across acquisitions
+
+[Source](src/settle.c) · [Types](src/settle.h) · [Tests](tests/test_settle.c)
+
+The first residual is in ADC µV. The signed mean becomes µA for CC or terminal µV for CV. Doubling the block lowers RMS noise but raises the oldest sample age from 7 to 15 µs.
+
+Run this block here on a Unix-like host with C11, 16- and 32-bit integer types and NaN support. The C program embeds the synthetic inputs as typed records. Python reads the editable fixtures separately.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-29.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"             # exit 0, four rows ending in ok, age=7
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"        # silent on success, exit 0
+    "$out/lab" --fault     # exit 1, CC-error and early-CV on different rows
+)
+```
+
+The four transitions cover all three Python schedules, clean, short (`--fault`) and `long`. The C model accepts 0–2 µs acquisition windows and nonzero 16-bit counts. It carries the residual forward by multiplication. Host `double` and library math establish no C28x precision or execution-time guarantee.
+
+## Python exercise
+
 [Four transitions](fixtures/settle.csv) give the previous input, new target and comparison level, all referred to the ADC in µV. [The model](src/settle.py) leaves the target constant for a block of samples and retains the previous residual between acquisitions. [Tests](tests/test_settle.py) isolate sign, step size, delay and the no-step case.
 
 Assume a 4.096 V span, 18 bits and a time constant of 0.1 µs. The first absolute residual must be at most 7.8125 µV. The deterministic bound must be at most 250 µA in CC or 100 µV at the terminals in CV. The oldest sample may be at most 8 µs old at application. A CC error above 250 µA or a premature upward CV crossing in the bias-only calculation also fails. Positive current means charge into the positive terminal.

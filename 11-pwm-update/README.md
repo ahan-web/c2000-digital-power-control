@@ -2,6 +2,31 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host lab
+
+[Source](src/shadow.c) · [Types](src/shadow.h) · [Tests](tests/test_shadow.c)
+
+Compare the next zero for two aligned up counters. Time is scaled by SYSCLK in MHz so a fractional period cannot turn a near miss into a tie.
+
+Run from this directory. The C example embeds synthetic inputs and needs no Python or SDK.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-11.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
+Expect compares `545,320`, both loads at 20000 ns and `PASS same zero`. Moving B by 500 ns puts its load at 40000 ns and gives `FAIL different load cycles`. The example and tests exit 0 on success. The final command intentionally exits 1.
+
+All five typed cases matched Python exactly on status and, when defined, period, compares and loads. Use integer MHz, decoded integer divisors, mV and nonnegative integer ns. This host calculation has no C28x peripheral access, setup window or absolute deadline.
+
 ## Predict activation
 
 Each case gives SYSCLK in MHz, three decoded division factors, TBPRD, bus and requested differential voltage in volts and write completion times in ns from a common zero. The first divider is the module divider. HSPCLKDIV and CLKDIV follow it. Use the supplied legal local divisors and period range. The model checks the module clock rule in [SPRS880P §6.9.3.2.2.1](https://www.ti.com/lit/ds/symlink/tms320f28377d.pdf#page=65), with no PLL or device-wide validation.

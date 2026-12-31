@@ -2,6 +2,29 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [README](README.md) · [ADR](ADR.md)
 
+## C11 host lab
+
+[Implementation](src/cycle.c) · [Record types](src/cycle.h) · [Tests](tests/test_cycle.c)
+
+Index the eleven observations by event, check completeness, then keep every reason tied at the earliest failing tick. The normal cycle gives `age=1 slack=2 active=13 feedback=1A` (exit 0). With `--fault`, the write slips past the intended load. Expect `first=10 reason=load-generation,deadline,active-compare age=1 slack=-1` (exit 1).
+
+Typed records cover all six Python examples. Use one character per channel and generation, a missing-field marker for unknown data, and signed 32-bit ticks and values. Differences use 64 bits. The host clock is synthetic and has no wrap or link to a C28x PWM time base.
+
+Run from this directory. The tests exit 0 silently on success.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-18.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
 ## One recorded cycle
 
 Use exactly one row per event. File order is irrelevant. Ticks share an integer clock. The host row defines the expected channel and command generation. The sample and fault rows use a dash as a generation placeholder. All other generation tags must match the host. Host, receive, adopt, sample, reference and report values are signed integer amperes, positive for charging into the positive battery terminal. The fault field must be zero for this running cycle.

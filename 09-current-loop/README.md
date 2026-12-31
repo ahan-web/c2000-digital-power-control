@@ -2,6 +2,31 @@
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+## C11 host lab
+
+[Source](src/current.c) · [Types](src/current.h) · [Tests](tests/test_current.c)
+
+Compare the I-P state with the clipped output. A duty clamp alone supplies no residual to the next update.
+
+Run from this directory. The C example embeds synthetic inputs and needs no Python or SDK.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-09.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"
+    "$out/lab" --fault
+)
+```
+
+Expect `PASS integrator trace`. Reversing the correction gives `FAIL k=3 integrator=7.5 expected=5.5` while both duties remain 0.70. The example and tests exit 0 on success. The final command intentionally exits 1.
+
+Both signs of the correction matched Python over all seven typed rows, as did the two five-sample plant responses and the three margin results (absolute tolerance 1e-9). The two linear experiments omit saturation. Host `double` arithmetic and library calls give no C28x precision or timing guarantee.
+
 ## Three independent checks
 
 The replay reads reference and measured current in amperes, terminal voltage in volts and a hand-calculated voltage state after each update. Positive current enters the battery positive terminal. Start with 1 V of state and zero residual. Integrate half the error per sample plus half the previous residual. The two P columns compare contributions only. The PI column does not drive the replay. Reverse the residual sign to see why the first bad state appears one row after clipping. Failure output below shows the tail.

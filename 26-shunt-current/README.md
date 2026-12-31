@@ -4,6 +4,31 @@
 
 Digital Power Control on the TMS320F28377D · 26
 
+## Host C11 lab · Keep the unsigned code and check its sign after decoding
+
+[Source](src/shunt.c) · [Types](src/shunt.h) · [Tests](tests/test_shunt.c)
+
+The inverse always uses nominal gain and bias. A reversed input leaves zero unchanged, so include both current directions. A rail code withholds feedback.
+
+Run this block here on a Unix-like host with C11, `uint16_t` and NaN support. The C program embeds the synthetic inputs as typed records. Python reads the editable fixtures separately.
+
+```sh
+(
+    set -e
+    out=$(mktemp -d /tmp/c2000-26.XXXXXXXX)
+    trap 'rm -rf "$out"' 0
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc src/*.c -lm -o "$out/lab"
+    "$out/lab"             # exit 0, holdout code=2295 feedback=+1.235 A ok
+    cc -std=c11 -Wall -Wextra -Werror -pedantic -O2 -Isrc -DLAB_NO_MAIN src/*.c tests/*.c -lm -o "$out/test"
+    "$out/test"        # silent on success, exit 0
+    "$out/lab" --fault     # exit 1, charge code=1248 feedback=-4.000 A polarity
+)
+```
+
+All five points match the Python cases for clean, reverse (`--fault`), `offset` and `overdrive`. Ties to even apply to the computed ratio. Binary rounding can move a nominal half step to one side. This host model uses `double` and NaN for invalid feedback. Recheck C28x floating-point precision and ADC format separately.
+
+## Python exercise
+
 [Reference currents](fixtures/shunt.csv) drive a [forward model and decoder](src/shunt.py). [Tests](tests/test_shunt.py) cover sign, rounding, tolerance and endpoints.
 
 Positive current enters the battery's positive terminal. Assume 5 mΩ, gain 40, bias 2.048 V and a fictitious 12-bit span of 4.096 V. Round to the nearest 1 mV with ties to even. The inverse always uses nominal values. Require absolute error at most 2.5 mA with 1e-12 A floating-point slack and require the correct sign outside the ±2.5 mA zero band. End codes are invalid by policy.
