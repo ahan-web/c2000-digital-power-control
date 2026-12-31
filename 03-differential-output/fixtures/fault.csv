@@ -1,0 +1,2 @@
+case,group,bus_V,duty_A,duty_B,emf_V,R_ohm,L_H,initial_A,prediction
+positive_only,pair,16,0.625,0.375,5,2,0.05,0.2,charge

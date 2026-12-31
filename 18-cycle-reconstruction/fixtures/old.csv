@@ -1,0 +1,12 @@
+event,tick,channel,generation,value
+host,0,L,B,3
+receive,2,L,B,3
+adopt,4,L,A,2
+sample,5,L,-,1
+reference,6,L,A,2
+fault,6,L,-,0
+effort,7,L,A,2
+limit,7,L,A,2
+write,8,L,A,12
+load,10,L,A,12
+report,12,L,A,1

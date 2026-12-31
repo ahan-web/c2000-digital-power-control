@@ -1,0 +1,12 @@
+{
+  "previous": ["J", "K"],
+  "candidate": ["M", "N"],
+  "allowed": [
+    ["J", "K"],
+    ["M", "N"]
+  ],
+  "checks": [true, true],
+  "events": ["receive1", "verify1", "receive2", "verify2", "trial", "ready1", "ready2", "begin", "seal"],
+  "restart": {"0": [ "J", "K" ], "1": [ "J", "K" ], "2": [ "J", "K" ], "3": [ "J", "K" ], "4": [ "J", "K" ], "5": [ "J", "K" ], "6": [ "J" ], "7": [ "J", "K" ], "8": [ "J", "K" ], "9": [ "M", "N" ]},
+  "claims": ["J+K", "J+K", "M+K", "J+K", "J+K", "J+K", "WAIT", "J+K", "J+K", "M+N"]
+}

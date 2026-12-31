@@ -1,0 +1,3 @@
+case,group,bus_V,duty_A,duty_B,emf_V,R_ohm,L_H,initial_A,prediction
+high,pair,16,0.625,0.375,5,2,0.05,0.2,discharge
+drift,pair,16,0.751,0.500,5,2,0.05,0.2,discharge

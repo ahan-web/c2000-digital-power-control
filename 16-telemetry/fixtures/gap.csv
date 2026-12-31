@@ -1,0 +1,5 @@
+start_s,end_s,target_A,feedback_A,voltage_V,sent
+0,1,3,3,8,1
+1,2,3,3,8,0
+2,3,-1,-1,8,1
+3,4,-1,-1,8,1

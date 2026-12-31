@@ -1,0 +1,8 @@
+case,slot,sync,in_range,source,current,voltage,command,applied,trip,gate,halt,final
+A,0,1,1,record,2,5,0,0,0,1,0,-
+A,2,1,1,record,7,6,1,1,0,1,0,-
+A,3,1,1,record,6,9,1,1,1,0,0,STOP
+B,0,1,1,record,2,5,0,0,0,1,0,-
+B,1,1,1,record,2,8,0,0,0,1,0,-
+B,2,1,1,record,6,9,0,0,1,0,0,-
+B,3,1,1,record,3,7,0,0,1,0,0,STOP

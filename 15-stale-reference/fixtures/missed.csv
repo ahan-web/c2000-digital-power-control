@@ -1,0 +1,12 @@
+tick,event,step,mode,target
+0,end,A,CC,3
+1,wait,A,REST,0
+2,request,B,CC,6
+3,accept,B,CC,6
+4,receive,B,CC,6
+5,adopt,B,CC,6
+6,read,-,-,-
+7,load,HOLD,-,-
+8,repair,-,-,-
+9,read,-,-,-
+10,load,-,-,-

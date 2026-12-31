@@ -1,0 +1,9 @@
+event,tick
+load,30
+hold,8
+write,30
+ready,14
+trigger,4
+edge,36
+entry,10
+read,15

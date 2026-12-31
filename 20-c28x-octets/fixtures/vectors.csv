@@ -1,0 +1,4 @@
+amps,tag,hex,sent_octets,abi,tag_offset
+1.5,a17c,3fc00000a17c,6,COFF,4
+-2.25,35e1,c010000035e1,6,EABI,8
+0,7d04,000000007d04,6,EABI,8

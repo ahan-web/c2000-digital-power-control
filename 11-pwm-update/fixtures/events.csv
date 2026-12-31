@@ -1,0 +1,6 @@
+case,sys_MHz,epwm_div,hsp_div,clk_div,tbprd,link_V,command_V,writeA_ns,writeB_ns
+paired,160,2,2,1,799,16,4.5,18250,19750
+split,160,2,2,1,799,16,4.5,18250,20250
+clock,160,1,2,1,799,16,4.5,8250,8750
+link,160,2,2,1,799,0,4.5,18250,19750
+tie,160,2,2,1,799,16,4.5,18250,20000

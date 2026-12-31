@@ -1,0 +1,13 @@
+case,mode,demand,volts,limit1_A,limit2_A,policy,tick,start,end,observed1_A,observed2_A
+equal,CC,4,4,3,3,equal,0,0,0,2,2
+weighted,CC,4,4,1.5,2.5,weighted,0,0,0,1.5,2.5
+over,CC,4,4,3,3,equal,0,0,0,3.25,0.75
+infeasible,CC,4,4,1.5,2.5,equal,0,0,0,1.5,2.5
+power,CP,16,4,3,3,equal,0,0,0,2,2
+resistor,CR,1,4,3,3,equal,0,0,0,-2,-2
+lowV,CP,16,0.01,3,3,equal,0,0,0,2,2
+lowR,CR,0.01,4,3,3,equal,0,0,0,-2,-2
+pulse,PULSE,4,4,3,3,equal,7,5,8,2,2
+expired,PULSE,4,4,3,3,equal,8,5,8,2,2
+idle,PULSE,4,4,3,3,equal,8,5,8,0,0
+short,CC,4,4,3,3,equal,0,0,0,1.5,2

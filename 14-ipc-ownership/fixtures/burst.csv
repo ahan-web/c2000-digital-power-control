@@ -1,0 +1,9 @@
+tick,action,tag
+0,offer,1.A
+0,offer,1.B
+1,poll,1.A
+2,copy,1.A
+3,ack,1.A
+3,offer,1.B
+4,copy,1.B
+5,ack,1.B

@@ -1,0 +1,9 @@
+label,first,second,expected
+zero,A000,0000,0
+one,A000,0001,1
+two,A000,0002,2
+three,A000,0003,3
+max,A001,FFFF,131071
+min,A002,0000,-131072
+minus_one,A003,FFFF,-1
+split,A001,0003,65539

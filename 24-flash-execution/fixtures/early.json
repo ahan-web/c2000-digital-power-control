@@ -1,0 +1,26 @@
+{
+  "writer": "CPU1",
+  "target": "A",
+  "pump": ["CPU1"],
+  "clock_checked": true,
+  "ecc_checked": true,
+  "issued": true,
+  "status_ok": true,
+  "issue": 3,
+  "ready": 9,
+  "verify": 10,
+  "accept": 8,
+  "reads": [
+    [2, "manager", "A"],
+    [3, "api", "ram"],
+    [4, "caller", "ram"],
+    [5, "wait", "ram"],
+    [6, "isr", "ram"],
+    [7, "table", "ram"],
+    [8, "helper", "ram"],
+    [9, "manager", "A"]
+  ],
+  "count32": 2,
+  "expected": [37, 81],
+  "readback": [37, 81]
+}

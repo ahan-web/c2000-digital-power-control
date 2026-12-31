@@ -1,0 +1,17 @@
+resource,actor,action
+sample,CPU1,pins
+sample,CPU1,clock
+sample,CPU2,boot
+sample,CPU2,buffer
+sample,CPU2,vector
+sample,CPU2,init
+sample,CPU2,access
+sample,CPU2,irq
+net,CPU1,pins
+net,CPU1,clock
+net,CM,boot
+net,CM,buffer
+net,CM,init
+net,CM,access
+net,CM,vector
+net,CM,irq

@@ -1,0 +1,6 @@
+layout,q1,q2,require
+single,off,na,forward
+source,on,on,both
+source,off,off,neither
+drain,on,on,both
+drain,off,off,neither

@@ -1,0 +1,19 @@
+{
+  "selected": "mixed",
+  "maps": {
+    "mixed": {
+      "entry": {"load": 800, "run": 800, "length": 8, "memory": "flash"},
+      "loop": {"load": 840, "run": 120, "length": 12, "memory": "ram"},
+      "helper": {"load": 860, "run": 140, "length": 4, "memory": "ram"}
+    },
+    "debug": {
+      "loop": {"load": 120, "run": 120, "length": 12, "memory": "ram"}
+    }
+  },
+  "events": [
+    {"pc": 802},
+    {"copy": "loop", "source": 840, "destination": 120, "length": 12},
+    {"pc": 126}
+  ],
+  "claim": {"build": "debug", "section": "loop", "memory": "ram", "pc": 126}
+}

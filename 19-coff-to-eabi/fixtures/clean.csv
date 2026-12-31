@@ -1,0 +1,9 @@
+core,role,unit,abi,defines,needs,section,region
+CPU1,entry,vector,EABI,start,_boot,.text,ROM
+CPU1,rts,runtime:init,EABI,_boot,loop,.text,ROM
+CPU1,object,regulator,EABI,loop,bias,.text,ROM
+CPU1,member,math:offset,EABI,bias,,.const,ROM
+CPU2,entry,vector,EABI,start,_boot,.text,ROM
+CPU2,rts,runtime:init,EABI,_boot,serve,.text,ROM
+CPU2,object,bridge,EABI,serve,queue,.text,ROM
+CPU2,object,buffer,EABI,queue,,.bss,RAM

@@ -1,0 +1,6 @@
+case,group,bus_V,duty_A,duty_B,emf_V,R_ohm,L_H,initial_A,prediction
+low,pair,16,0.625,0.375,3,2,0.05,0,charge
+high,pair,16,0.625,0.375,5,2,0.05,0.2,discharge
+shift,pair,16,0.750,0.500,5,2,0.05,0.2,discharge
+balance,pair,16,0.625,0.375,4,2,0.05,0,zero
+equal,other,16,0.375,0.375,4,2,0.05,0,discharge

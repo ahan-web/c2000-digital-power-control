@@ -1,0 +1,10 @@
+event,core,item,epoch
+link,CPU1,loop,7
+link,CPU2,host,7
+copy,CPU1,loop,7
+copy,CPU2,host,7
+owner,CPU1,pwm,7
+boot,CPU1,peer,7
+register,CPU1,loop,7
+ready,CPU2,host,7
+consume,CPU1,loop,7
