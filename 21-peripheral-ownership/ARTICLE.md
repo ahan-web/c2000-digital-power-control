@@ -72,3 +72,10 @@ A second cost appears when a peer restarts. An old ready flag can survive longer
 The next time a reviewer asks who owns the peripheral, I would bring the trace as well as the table. The table records the intended assignment. The trace shows whether the owner could actually do its job when the first event arrived.
 
 [Lab](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership) · [Decision](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership/ADR.md) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership/src/ownership.py) · [Fault input](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership/fixtures/race.csv) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership/tests/test_ownership.py)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/21-peripheral-ownership/src/ownership.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/21-peripheral-ownership/tests/test_ownership.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/21-peripheral-ownership/src/ownership.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/21-peripheral-ownership/README.md)

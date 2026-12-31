@@ -65,3 +65,10 @@ For this exercise I chose an incremental review. For a real build I would start 
 I would keep three questions open even after the final inventory passed. Does a message still put the next field where its reader expects it? Which processor now owns the peripheral that delivers it? Does the startup path actually put the linked code at its run address? Parts 20, 21 and 23 take those questions in turn. None can be settled by the line that says the linker finished.
 
 [Lab](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi) · [Decision](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi/ADR.md) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi/src/audit.py) · [Fault input](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi/fixtures/mixed.csv) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/19-coff-to-eabi/tests/test_audit.py)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/19-coff-to-eabi/src/inventory.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/19-coff-to-eabi/tests/test_inventory.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/19-coff-to-eabi/src/audit.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/19-coff-to-eabi/README.md)

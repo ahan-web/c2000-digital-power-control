@@ -65,3 +65,10 @@ TI의 [디지털 전력 제어 강의 슬라이드 13–17](https://www.ti.com/l
 이제 처음의 2 A가 어디에서 왔는지 궁금하다. 10편에서는 안쪽 전류 연산을 그대로 둔 채 지령을 정하는 주체가 바뀐다.
 
 [실습 폴더](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/src/model.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/fixtures/step.csv) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/tests/test_model.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/09-current-loop/ADR.md)
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/09-current-loop/src/current.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/09-current-loop/tests/test_current.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/09-current-loop/src/model.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/09-current-loop/README.md)

@@ -53,3 +53,10 @@ For a concrete monotonicity failure, keep the knots ordered and raise the middle
 I would prefer the line if repeated independent data supported it. Every extra knot has to be justified, stored, identified with the right channel and interpreted the same way after a software change. JSON equality here cannot detect an interrupted write, a mislabeled reference, drift or a different analog configuration. The residuals are invented to teach the decision. They provide no estimate of sensor accuracy.
 
 I now have a number in amperes with a known sign convention and a record of the conversion used. Before comparing it with a current reference, I still need to find the last assignment to the feedback variable. That is where Part 08 begins.
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/07-measurement-calibration/src/calibrate.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/07-measurement-calibration/tests/test_calibrate.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/07-measurement-calibration/src/calibrate.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/07-measurement-calibration/README.md)

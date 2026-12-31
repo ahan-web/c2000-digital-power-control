@@ -57,3 +57,10 @@ CLA의 분담 범위도 고정하겠다. C28x가 연산을 수행하는 방식�
 [실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/30-math-accelerators)은 손으로 검산할 수 있게 범위를 좁혔다. 실제 평가라면 두 방향으로 넓히겠다. 수치 쪽에서는 상한과 하한 주변, 작은 분모, 예외 입력, 다음 표본으로 이어지는 제어기 상태를 보겠다. 시간 쪽에서는 실행 파일과 코드 배치, 인터럽트 부하, 해당 PWM 설정을 기록별로 맞춰 보겠다. 그렇게 얻은 최장 시간도 관찰한 경우에 한정된다.
 
 [분기 일치를 요구한 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/30-math-accelerators/ADR.md)에는 비용이 따른다. 영향이 거의 없는 차이 때문에 유용한 최적화를 기각할 수 있다. 이후 상태와 출력의 차이를 어디까지 허용할지 제어 요구사항으로 정하고 그 범위를 입증할 수 있다면 기준을 다시 검토하겠다. 그전까지 가장 먼저 보고 싶은 자료는 기록 한가운데의 까다로운 행이다. 빌드 옵션만으로 알 수 없는 두 가지가 거기에 있다. 같은 선택을 했는가? 그 선택이 제때 도착했는가?
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/30-math-accelerators/src/deadline.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/30-math-accelerators/tests/test_deadline.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/30-math-accelerators/src/check.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/30-math-accelerators/README.md)

@@ -68,3 +68,10 @@ A C bit-field overlay would shorten the extraction. In return I would need evide
 Once I know the decoder can preserve one count, there is still a question about the analog input. How close was it to the intended voltage when acquisition ended? That question in part 29 can invalidate a sample with every one of its eighteen bits in the right place.
 
 [Lab guide](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding/src/decode.py) · [Input vectors](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding/fixtures/decode.csv) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding/tests/test_decode.py) · [Decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/28-sar-decoding/ADR.md)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/28-sar-decoding/src/decode.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/28-sar-decoding/tests/test_decode.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/28-sar-decoding/src/decode.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/28-sar-decoding/README.md)

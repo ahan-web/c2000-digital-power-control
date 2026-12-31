@@ -68,3 +68,10 @@ The final field, `writes=0`, is there because the model has no programming path.
 I would keep the reception progress bar. I would label it with the number of distinct positions covered and give the candidate decision its own result. The first tells me how much of the image is covered. The second can still say no after the bar is full.
 
 [Lab](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update) · [Decision](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update/ADR.md) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update/src/receive.py) · [Fault input](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update/fixtures/gap.csv) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/22-ethernet-update/tests/test_receive.py)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/22-ethernet-update/src/receive.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/22-ethernet-update/tests/test_receive.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/22-ethernet-update/src/receive.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/22-ethernet-update/README.md)

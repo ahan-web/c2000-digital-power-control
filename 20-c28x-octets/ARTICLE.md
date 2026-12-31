@@ -70,3 +70,10 @@ Within a tightly controlled shared-memory interface, a native copy can be econom
 The most useful line in the review is short enough to fit beside a call. Three packed words contain six valid octets, and the tag begins four octets from the start. That sentence gives the next engineer three independent things to challenge. It also explains why a successful copy and a correct current reading can still leave a message unfinished.
 
 [Lab](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets) · [Decision](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets/ADR.md) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets/src/octets.py) · [Fault input](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets/fixtures/bugs.csv) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/20-c28x-octets/tests/test_octets.py)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/20-c28x-octets/src/octets.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/20-c28x-octets/tests/test_octets.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/20-c28x-octets/src/octets.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/20-c28x-octets/README.md)

@@ -84,3 +84,10 @@ TI’s [single-buck guide](https://www.ti.com/lit/ug/tidu986a/tidu986a.pdf) give
 Finally, negative current at positive E means the ideal battery source delivers power under our sign convention. The model has no description of an upstream sink, storage, dissipation or connection to a grid. I can defend the current sign in the table. I cannot follow the energy beyond the boundary I drew.
 
 [Lab guide](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/src/difference.py) · [Fixtures](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/fixtures) · [Unit tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/tests/test_difference.py) · [Decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/ADR.md)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/03-differential-output/src/difference.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/03-differential-output/tests/test_difference.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/03-differential-output/src/difference.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/03-differential-output/README.md)

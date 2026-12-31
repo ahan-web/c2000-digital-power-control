@@ -53,3 +53,10 @@ My delay measure is the index of the first feedback sample at or above 3 A minus
 TI's [Introduction to digital power control slides](https://www.ti.com/lit/ml/sprb211/sprb211.pdf), slides 7–12, place acquisition, quantization and PWM resolution in the same signal chain. Slide 21 builds a delay budget for a voltage-mode buck using an assumed conversion and execution interval and a PWM reload convention. The exercise here ends earlier, at a software read. Borrowing the slide's time estimate would silently add assumptions about a different controller.
 
 One of the [tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/08-filter-delay/tests/test_filter.py) suppresses just the report after update 3. At update 4 the average is now 19/3 A instead of the selected 5.75 A in the original run. Always selecting the moving average would remove that dependence on reporting. A selector buys a different early response at the cost of two live histories and a possible jump at handoff. The next time a trace changes near a stage boundary, I would ask for the report event and the last feedback write alongside the gain.
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/08-filter-delay/src/filter.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/08-filter-delay/tests/test_filter.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/08-filter-delay/src/filter.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/08-filter-delay/README.md)

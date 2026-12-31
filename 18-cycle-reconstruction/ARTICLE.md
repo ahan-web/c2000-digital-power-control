@@ -55,3 +55,10 @@ Now remove the write time from the late trace, as in `fixtures/missing.csv`. The
 Recording every event is cheap for one invented cycle. On a target a circular buffer could bound memory and preserve detail around a fault, but it might overwrite the command that started the story. I would reserve space for a command snapshot, clock identity and explicit loss markers before adding more signals. Without them the most honest conclusion after a long debugging session may be exactly what a missing timestamp tells us here. We know what was observed at the load. We do not know how it got there.
 
 [Lab](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/18-cycle-reconstruction) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/18-cycle-reconstruction/src/cycle.py) · [Inputs](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/18-cycle-reconstruction/fixtures) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/18-cycle-reconstruction/tests/test_cycle.py) · [Decision](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/18-cycle-reconstruction/ADR.md)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/18-cycle-reconstruction/src/cycle.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/18-cycle-reconstruction/tests/test_cycle.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/18-cycle-reconstruction/src/cycle.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/18-cycle-reconstruction/README.md)

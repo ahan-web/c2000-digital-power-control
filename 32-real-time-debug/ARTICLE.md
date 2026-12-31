@@ -57,3 +57,10 @@ The [quiet claim](https://github.com/ahan-web/c2000-digital-power-control/blob/f
 For the trend questions of Parts 05 and 16, a live window is often where I would start. For ordering I would spend memory on a bounded history with a capture sequence, a known time reference and an explicit indication that each record is complete. A reader needs to detect an overwrite during a read. A writer needs a budget. The [design decision](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/32-real-time-debug/ADR.md) accepts those costs only when the order matters enough to justify them.
 
 The [offline lab](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/32-real-time-debug) gives the record an ideal clock and the display an ideal read. Both can still miss an event shorter than their own sampling interval. The most useful addition to an observation may be a sentence about what could have happened between two rows. It keeps a genuinely useful debugging tool from carrying a claim it was never designed to prove.
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/32-real-time-debug/src/capture.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/32-real-time-debug/tests/test_capture.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/32-real-time-debug/src/check.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/32-real-time-debug/README.md)

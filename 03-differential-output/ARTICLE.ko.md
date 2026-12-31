@@ -84,3 +84,10 @@ TI의 [단일 벅 가이드](https://www.ti.com/lit/ug/tidu986a/tidu986a.pdf)는
 마지막으로 양의 E에서 전류가 음수이면 이 부호 규약상 이상적인 배터리 전압원이 전력을 내놓는다. 상위에서 누가 그 전력을 받는지, 저장하거나 소모하는지, 계통에 연결되는지는 모델에 없다. 표에 기록한 전류 방향까지만 설명할 수 있다.
 
 [실습 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/src/difference.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/fixtures) · [단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/tests/test_difference.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output/ADR.md)
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/03-differential-output/src/difference.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/03-differential-output/tests/test_difference.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/03-differential-output/src/difference.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/03-differential-output/README.md)

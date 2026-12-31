@@ -55,3 +55,10 @@ A single task waiting for both inputs would simplify the handoff and make the fa
 A reader tempted to reuse a good half can try a smaller thought experiment. Leave the voltage from Y in its queue when current stalls. On the next X decision that voltage now blocks the front of the queue. Searching past it could rescue X, but then a later Y decision must distinguish the held voltage from a new one. A spare buffer alone has moved the problem from availability to identity.
 
 The replay assumes the tags themselves are trustworthy and a published pair can be read coherently. Deriving acquisition times from a real source, handling counter wrap and keeping a producer from changing half a pair during a read are separate design problems. Part 07 takes the next step with a pair already accepted. What physical quantity does each code represent?
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/06-cla-sample-pair/src/pairs.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/06-cla-sample-pair/tests/test_pairs.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/06-cla-sample-pair/src/pairs.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/06-cla-sample-pair/README.md)

@@ -61,3 +61,10 @@
 실습에서는 관리 코드가 작업 구간 밖에서만 실행되도록 하고 안쪽에 적힌 읽기는 RAM으로 한정했다. 일부러 규칙을 좁혀 표에서 반례를 찾기 쉽게 했다. 표에서 빠진 읽기는 찾아내지 못한다. 준비 상태가 됐다는 표시만으로 결과가 정상인지도 알 수 없다. 기록 성공을 보고하려면 최종 상태와 의도한 범위의 비교 결과까지 필요하다.
 
 그렇게 얻은 성공 보고도 CPU 하나가 수행한 작업 한 건에 대한 것이다. 이 보고가 나온 뒤 상대 CPU의 작업이 끝나기 전에 전원이 끊긴다면, 다음 부트 때 서로 만나는 두 이미지는 어느 것일까?
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/24-flash-execution/src/window.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/24-flash-execution/tests/test_window.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/24-flash-execution/src/window.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/24-flash-execution/README.md)

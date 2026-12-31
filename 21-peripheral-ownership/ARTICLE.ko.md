@@ -72,3 +72,10 @@ F28388D에는 C28x CPU 두 개와 Arm Cortex-M4 기반의 Connectivity Manager, 
 다음에 누군가 주변장치를 누가 맡느냐고 물으면 표와 함께 사건 순서도 가져가겠다. 표에는 의도한 배정이 보인다. 사건 순서를 보면 첫 이벤트가 도착한 시점에 담당자가 정말 일할 수 있었는지 알 수 있다.
 
 [실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership/ADR.md) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership/src/ownership.py) · [결함 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership/fixtures/race.csv) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/21-peripheral-ownership/tests/test_ownership.py)
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/21-peripheral-ownership/src/ownership.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/21-peripheral-ownership/tests/test_ownership.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/21-peripheral-ownership/src/ownership.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/21-peripheral-ownership/README.md)

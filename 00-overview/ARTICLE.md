@@ -131,3 +131,10 @@ The [TI device page](https://www.ti.com/product/TMS320F28377D) identifies availa
 Start the host exercises with the normal input, then change one assumption and read the reason for rejection. All numbers in the exercises are synthetic. No board, power source or firmware tool is required. The most useful result to keep is often a pair of rows that look identical at one observation point and differ at the next.
 
 [Reading guide](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/00-overview) · [Decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/00-overview/ADR.md)
+
+## Source Code & Tests
+
+- [C11 Source & Test Index](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/README.md#c11-on-the-host--pc%EC%97%90%EC%84%9C-c11-%EC%8B%A4%ED%96%89)
+- [Check All 34 C11 Labs](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/check-c.sh)
+- [Python Lab Guide](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/README.md#python-reference--python-%EA%B8%B0%EC%A4%80-%EA%B3%84%EC%82%B0)
+- [All Labs](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/README.md#all-articles--%EC%A0%84%EC%B2%B4-%EB%AA%A9%EC%B0%A8)

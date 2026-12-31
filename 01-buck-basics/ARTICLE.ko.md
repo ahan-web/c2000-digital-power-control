@@ -68,3 +68,10 @@ DigitalPower SDK의 [buck_settings.h](https://dev.ti.com/tirex/explore/content/C
 [02편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm)에서는 결과를 읽은 시점부터 PWM에 반영될 수 있는 시점까지 따라간다. [03편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output)에서는 배터리 모델 양쪽에 평균 전압을 하나씩 둔다. 이번에 실패한 행을 곁에 두고 보자. 비율이 그대로인데 공급 전압이 변했다. 다음으로 따질 것은 수정값이 제때 도착했는지, 그 값이 어느 두 점 사이의 전압을 바꿨는지다.
 
 [실습 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics/src/buck.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics/fixtures) · [단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics/tests/test_buck.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/01-buck-basics/ADR.md)
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/01-buck-basics/src/buck.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/01-buck-basics/tests/test_buck.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/01-buck-basics/src/buck.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/01-buck-basics/README.md)

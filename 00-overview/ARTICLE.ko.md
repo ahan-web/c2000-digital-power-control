@@ -131,3 +131,10 @@ CPU2 감시 또는 오류 수신 → 오류 상태
 PC 실습은 정상 입력으로 시작해 한 가지 전제를 바꾸고 거부 사유를 읽어 보자. 실습 수치는 모두 합성값이다. 보드나 전원, 펌웨어 도구는 필요 없다. 한 지점에서는 똑같이 보이다가 다음 지점에서 달라지는 두 행을 나란히 남기는 것이 가장 유용할 때가 많다.
 
 [읽기 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/00-overview) · [구성 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/00-overview/ADR.md)
+
+## 소스 코드 및 테스트
+
+- [C11 소스 코드 및 테스트 색인](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/README.md#c11-on-the-host--pc%EC%97%90%EC%84%9C-c11-%EC%8B%A4%ED%96%89)
+- [C11 실습 34편 일괄 검증](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/check-c.sh)
+- [Python 실습 안내](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/README.md#python-reference--python-%EA%B8%B0%EC%A4%80-%EA%B3%84%EC%82%B0)
+- [전체 실습 목차](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/README.md#all-articles--%EC%A0%84%EC%B2%B4-%EB%AA%A9%EC%B0%A8)

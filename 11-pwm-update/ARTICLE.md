@@ -61,3 +61,10 @@ TI’s [public buck header](https://dev.ti.com/tirex/explore/content/C2000Ware_D
 If consistency across modules were mandatory, I would next examine coordinated load options, which registers participate and how the update is armed. A feature name would still leave the timing proof to be done. Here the small counterexample is enough. A completed calculation, a completed write and an active compare are three events. Even the last of them stops short of a measured gate transition.
 
 [Lab](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update/src/model.py) · [Fixture](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update/fixtures/events.csv) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update/tests/test_model.py) · [Decision](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update/ADR.md)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/11-pwm-update/src/shadow.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/11-pwm-update/tests/test_shadow.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/11-pwm-update/src/model.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/11-pwm-update/README.md)

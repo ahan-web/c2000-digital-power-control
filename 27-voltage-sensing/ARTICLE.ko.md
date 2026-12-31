@@ -66,3 +66,10 @@ Digital Power Control on the TMS320F28377D의 27편이다. 03편에서 두 단�
 실습에서처럼 차동 증폭단 하나를 쓰면 그 시차는 피할 수 있다. 대신 저항비 정합과 입력 범위, 공통모드 제거 특성이 중요해지고 각 전위는 출력에서 보이지 않게 된다. 어느 방법을 써도 감지점을 잘못 고른 문제까지 저절로 해결되지는 않는다. 그래서 CV 전환을 검토할 때는 판단이 처음 갈린 순간으로 돌아가 세 가지를 확인하고 싶다. 어느 두 지점의 전위가 피드백에 들어왔는가? 그때 흐른 전류는 얼마였는가? 두 입력 모두 회로가 받아들일 수 있는 범위에 있었는가?
 
 [실습 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing/src/voltage.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing/fixtures/voltage.csv) · [단위테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing/tests/test_voltage.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing/ADR.md)
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/27-voltage-sensing/src/voltage.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/27-voltage-sensing/tests/test_voltage.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/27-voltage-sensing/src/voltage.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/27-voltage-sensing/README.md)

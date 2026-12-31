@@ -67,3 +67,10 @@ PASS 0=J+K 1=J+K 2=J+K 3=J+K 4=J+K 5=J+K 6=WAIT 7=J+K 8=J+K 9=M+N
 어느 쪽을 택할지 정하려면 저장 공간의 한계와 리셋 동작, 시험 기동이 거듭 실패했을 때의 정책을 알아야 한다. 이번 실험은 사건 사이의 경계와 명시적으로 설정한 불완전 기록 한 가지를 다룬다. 실제 쓰기가 어떤 형태로 실패하는지, 쌍을 선택하는 코드 자체가 살아남는지, 복구에 얼마나 걸리는지는 알려 주지 않는다.
 
 실습에서 얻은 가장 유용한 결과는 재기동 보고서를 읽는 방법이다. 영속 기록으로 어느 쌍을 선택했는가? 이번 기동에서는 어느 두 프로그램이 응답했는가? 두 답이 다르면 모델은 대기한다. 같더라도 두 소프트웨어의 식별 정보가 실습의 조건을 충족했다는 뜻까지만 담는다. 전력단을 가동해도 되는지는 별도 근거가 필요하다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/25-dual-core-recovery/src/recovery.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/25-dual-core-recovery/tests/test_recovery.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/25-dual-core-recovery/src/recovery.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/25-dual-core-recovery/README.md)

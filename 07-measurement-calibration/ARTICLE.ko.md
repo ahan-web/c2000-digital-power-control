@@ -53,3 +53,10 @@ TI의 [F2837xD ePWM 기동 예제](https://github.com/TexasInstruments/c2000ware
 독립 자료에서 반복해 확인했을 때 직선으로 충분하다면 직선을 택하겠다. 보정점이 늘 때마다 근거가 필요하고, 저장한 값을 올바른 채널에 연결해야 하며, 소프트웨어가 바뀌어도 같은 뜻으로 해석해야 한다. 여기서 JSON 복원 전후가 같아도 저장 중단이나 잘못 표기한 기준값, 드리프트, 달라진 아날로그 구성을 알아낼 수는 없다. 잔차는 판단 과정을 보여 주기 위해 지어낸 값이다. 센서 정확도 추정에는 쓸 수 없다.
 
 이제 부호 규약이 정해진 암페어 단위의 값과 사용한 변환 정보가 있다. 그래도 전류 기준과 비교하려면 피드백 변수에 마지막으로 어떤 값을 썼는지 찾아야 한다. 08편은 그 지점에서 시작한다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/07-measurement-calibration/src/calibrate.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/07-measurement-calibration/tests/test_calibrate.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/07-measurement-calibration/src/calibrate.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/07-measurement-calibration/README.md)

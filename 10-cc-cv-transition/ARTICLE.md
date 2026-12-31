@@ -61,3 +61,10 @@ A stateless comparator would be shorter, and it would allow an immediate return 
 A local event, an indicated mode and a selected current are three distinct observations. Static paths for setting a flag and sending an indication cannot establish how many notifications a receiver saw or when it saw them. This experiment records a local event only. In part 11 even a correctly selected request has one more wait ahead of it, between writing a compare value and using it.
 
 [Lab](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition/src/model.py) · [Fixture](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition/fixtures/steps.csv) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition/tests/test_model.py) · [Decision](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/10-cc-cv-transition/ADR.md)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/10-cc-cv-transition/src/takeover.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/10-cc-cv-transition/tests/test_takeover.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/10-cc-cv-transition/src/model.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/10-cc-cv-transition/README.md)

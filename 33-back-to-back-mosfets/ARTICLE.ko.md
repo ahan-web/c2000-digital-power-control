@@ -57,3 +57,10 @@ MOSFET 두 개를 대칭으로 연결한 보호회로가 있었던 기억이 난
 [설계 결정 기록](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/33-back-to-back-mosfets/ADR.md)에서는 양쪽 극성을 다루기 위해 두 번째 소자를 채택한다. 이 쌍에 과열 차단이나 전류 감지 기능을 부여하지 않으며 단일 고장에도 차단된다고 보장하지 않는다. 집적 보호 소자에 포함된 기능은 별도로 확인해야 한다. 제어가 바뀌는 순간 이미 인덕터에 흐르고 있던 전류의 과도 경로도 마찬가지다.
 
 끝으로, 도통할 수 있는 경로라도 알짜 구동 전압과 저장 에너지가 없다면 전류가 흐르지 않을 수 있다. 전압 강하가 작다는 사실만으로는 전류를 짐작하기 어렵다. 가상의 저항 예에서 1 mΩ에 10 mV가 걸리면 전류는 10 A다. 26편의 영점 오차와 유한한 분해능까지 고려하면 같은 측정값을 만들 수 있는 경우가 더 늘어난다. [오프라인 실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/33-back-to-back-mosfets)의 결론은 더 좁고 분명하다. 결선과 극성, 두 소자 상태가 주어지면 어느 소자가 길을 막는지 또는 왜 아무 소자도 막지 못하는지 설명할 수 있다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/33-back-to-back-mosfets/src/paths.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/33-back-to-back-mosfets/tests/test_paths.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/33-back-to-back-mosfets/src/check.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/33-back-to-back-mosfets/README.md)

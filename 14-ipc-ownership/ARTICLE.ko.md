@@ -57,3 +57,10 @@
 슬롯이 여러 개인 큐는 순간적으로 몰리는 요청을 받아 줄 수 있다. 본문과 관리 정보에 메모리를 더 쓰고 순서와 재사용 규칙을 정해야 한다. 큐가 꽉 찼을 때의 처리도 남는다. 명령을 온전히 보존해 두었다가 정작 필요한 단계가 끝난 뒤 전달하기도 쉬워진다. [설계 결정 기록](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/14-ipc-ownership/ADR.md)과 [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/14-ipc-ownership/tests/test_slot.py)에서는 용량을 늘리기 전에 이 비용을 드러내려고 작은 설계를 유지했다.
 
 다음에 해제된 IPC 플래그를 보면 옆에 두 가지를 적고 싶다. 어느 전송에 대한 것인지, 수신 측이 어디까지 마치고 해제하기로 했는지다. 두 칸을 모두 채워도 다음 제어 연산이 읽은 전류 기준은 여전히 빈칸이다. 15편은 그 지점에서 출발한다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/14-ipc-ownership/src/slot.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/14-ipc-ownership/tests/test_slot.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/14-ipc-ownership/src/slot.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/14-ipc-ownership/README.md)

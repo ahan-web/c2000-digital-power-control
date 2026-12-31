@@ -66,3 +66,10 @@ A에 붙일 설명 세 가지를 생각해 보자. ‘전류 때문에 정지했
 즉각적인 보호 동작과 근거를 보존하는 작업은 분리하겠다. [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/34-failure-analysis/ADR.md)에서는 최초 사건 표시와 사건 전후의 제한된 길이의 이력을 함께 둔다. 마지막 오류 레지스터는 비용이 작지만 맥락을 덮어쓴다. 최초 사건 래치는 한 사건을 남겨도 그 앞의 흐름을 보여 주지 못한다. 순환 버퍼는 메모리 접근과 시간 불확실성을 늘리고 정작 보존할 구간을 덮어쓸 위험도 있다. 보호 동작이 기록 성공을 기다려서는 안 된다.
 
 당시 사건을 더 살필 수 있다면 기존 빌드 기록과 식별된 부품 정보, 범위 표시가 있는 사건 전 동기 측정 자료, 지령과 트립, 게이트, 정지에 대한 독립 기록부터 찾겠다. 파손 재현은 이 실습에서 다루지 않는다. 이런 기록이 확보되기 전까지 물리적 파손 순서와 최초 원인은 미상이다. 첫 장에 가장 심하게 손상된 부품 사진이 실려 있더라도 보고서는 거기서 마치겠다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/34-failure-analysis/src/window.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/34-failure-analysis/tests/test_window.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/34-failure-analysis/src/check.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/34-failure-analysis/README.md)

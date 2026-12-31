@@ -55,3 +55,10 @@ CSV의 ISR 표시를 움직여 보면 이 해석을 검산할 수 있다. 펄스
 [경로 단절 사례](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/31-hardware-trip/fixtures/open.csv)에서는 사건이 래치까지 오지 않는다. [극성이 뒤집힌 사례](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/31-hardware-trip/fixtures/inverted.csv)에서는 평상시 입력부터 래치가 걸리고 복귀 경계에서도 요청이 다시 활성화돼 있다. 짧은 요청을 가정한 것은 극성이 올바른 경로에 해당한다. 펄스 구간에 출력이 낮은지만 물으면 두 번째 구성은 통과할 수도 있다. 예상한 에지와 동작 시작 시각을 대조해야 드러난다. 마지막으로 [출력 조치 누락 사례](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/31-hardware-trip/fixtures/flag_only.csv)에서는 OST 표시가 남아도 출력이 낮아진 구간은 전혀 없다. [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/31-hardware-trip/tests/test_check.py)에서는 ISR 진입과 동시인 동작도 선행 조건을 만족하지 못한 것으로 판정한다.
 
 설명되지 않은 사건이 발생했을 때 차단 상태를 유지해야 한다면 이 실습에서는 [검토 후 해제 정책](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/31-hardware-trip/ADR.md)을 택하겠다. 불필요한 트립에도 정지 시간이 길어지고 복귀 판단을 맡을 주체가 필요하다. CBC에서는 반복되는 이상으로 차단과 복귀가 거듭돼도 가끔 들여다보는 사람은 거의 알아채지 못할 수 있다. 반복 노출이 부하에 어떤 의미인지에 따라 선택이 달라진다. [호스트 실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/31-hardware-trip)으로 그 차이까지 살펴볼 수 있다. 전기적 한계와 전파 지연, 실제 게이트 동작은 여전히 미확인이다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/31-hardware-trip/src/trip.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/31-hardware-trip/tests/test_trip.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/31-hardware-trip/src/check.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/31-hardware-trip/README.md)

@@ -68,3 +68,10 @@ event  trigger hold  entry  ready  read  write   load   edge
 지금은 시간에 관한 주장 옆에 네 가지를 적어 두자. 어떤 표본을 잡았고, 언제부터 읽을 수 있었으며, 어느 쓰기에 쓰였고, 어떤 하드웨어 이벤트에서 그 값을 받을 수 있었는가? [03편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/03-differential-output)부터는 레그가 하나 더 생긴다. 두 쓰기가 모두 제때 끝나더라도 물리적인 부호 기준은 여전히 필요하다.
 
 [실습 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/src/timeline.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/fixtures) · [단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/tests/test_timeline.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/02-sample-to-pwm/ADR.md)
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/02-sample-to-pwm/src/timeline.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/02-sample-to-pwm/tests/test_timeline.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/02-sample-to-pwm/src/timeline.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/02-sample-to-pwm/README.md)

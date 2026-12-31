@@ -57,3 +57,10 @@ Polling a single slot can be reasonable when the producer has time to spare and 
 A queue with several slots can absorb a burst. It costs memory for payloads and bookkeeping, a rule for ordering and recycling entries, and a decision about what to do when the queue fills. It also makes it easier to deliver a perfectly preserved command after the step that needed it has expired. The [decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/14-ipc-ownership/ADR.md) and [tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/14-ipc-ownership/tests/test_slot.py) keep the smaller design so those costs are visible before adding capacity.
 
 The next time I see a cleared IPC flag, I want two entries beside it. One identifies the transfer. The other says what the receiver promised to finish before clearing it. Even with both entries, I still cannot fill in the current reference used by the next control calculation. Part 15 starts in that gap.
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/14-ipc-ownership/src/slot.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/14-ipc-ownership/tests/test_slot.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/14-ipc-ownership/src/slot.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/14-ipc-ownership/README.md)

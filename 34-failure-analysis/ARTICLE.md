@@ -66,3 +66,10 @@ I would keep the rejected rows alongside that caption. A missing sequence number
 I would separate the immediate protective action from the work of preserving evidence. The [design decision](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/34-failure-analysis/ADR.md) pairs a first-event indication with bounded history from before and after the event. A last-error register costs little but overwrites context. A first-event latch preserves a selection but cannot show what led up to it. A ring buffer adds memory traffic, timing uncertainty and the possibility of overwriting the very interval it was meant to save. Protection must never wait for a successful log write.
 
 For the historical incidents, the next evidence I would want is an existing build record, identified components, synchronized pre-event measurements with range information and independent records of the command, trip, gate and halt. No repetition of damage belongs in this exercise. Until such records exist, the order of physical failures and the initiating cause remain unknown. That is where I would end the report, even with a photograph of the most visibly damaged part on its first page.
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/34-failure-analysis/src/window.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/34-failure-analysis/tests/test_window.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/34-failure-analysis/src/check.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/34-failure-analysis/README.md)

@@ -63,3 +63,10 @@ Moving general code costs more RAM and makes startup responsible for more copyin
 A temporary programming kernel makes a different bargain. It can occupy RAM during an update and give it back before the application needs it. TI's [bootloading guide, SPRUJH3 §§3 and 4](https://www.ti.com/lit/pdf/sprujh3) describes a loader handing off to such a kernel. That is a useful design to compare with the application path. I cannot identify it as the implementation behind my recollection of the Ethernet update.
 
 The wording I would keep in a review is quite short. Both application builds had a path to copy general code from flash for execution in RAM. The updater's execution location remains open. To narrow that last sentence I would need the updater's own build, its load and entry sequence, and evidence from the interval when flash was busy. Part 24 takes up the problem that survives even after the first instruction has been located. Where does the next read go?
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/23-load-and-run/src/placement.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/23-load-and-run/tests/test_placement.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/23-load-and-run/src/placement.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/23-load-and-run/README.md)

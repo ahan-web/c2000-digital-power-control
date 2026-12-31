@@ -61,3 +61,10 @@ I chose the latter separation for the [exercise](https://github.com/ahan-web/c20
 For a request involving step B I would label the first observation “accepted by CPU2” and keep the next field empty until I could associate a transfer with it. [TI's IPC example on CPU1](https://github.com/TexasInstruments/c2000ware-core-sdk/blob/699b8c6aa190cf7430a36bdcf7f5b1ea2e928063/driverlib/f2837xd/examples/dual/ipc/ipc_ex3_basic_sysconfig_c28x1.c#L134-L145) illustrates why that extra field is useful. Its sender waits for acknowledgment and then reads a response. The example has its own direction and purpose. It does not define a host command.
 
 Part 14 follows the lifetime of that next buffer. Only after we know when its reader finished can we ask which current reference a control tick consumed. That last question is the one I would want answered before putting a vertical line marked “regulation began” on a plot.
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/13-host-command/src/stream.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/13-host-command/tests/test_stream.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/13-host-command/src/stream.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/13-host-command/README.md)

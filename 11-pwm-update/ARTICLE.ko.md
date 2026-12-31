@@ -61,3 +61,10 @@ TI의 [공개 벅 헤더](https://dev.ti.com/tirex/explore/content/C2000Ware_Dig
 여러 모듈이 반드시 함께 바뀌어야 한다면 다음에는 일괄 로드 기능과 참여 레지스터, 갱신을 준비하는 절차를 살펴보겠다. 기능 이름만으로 시점까지 입증되지는 않는다. 이 작은 반례에서 계산 완료, 기록 완료, 비교값 활성화는 세 사건으로 나뉜다. 마지막 사건을 알아도 게이트가 실제로 바뀌는 순간까지 측정한 것은 아니다.
 
 [실습 폴더](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update/src/model.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update/fixtures/events.csv) · [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update/tests/test_model.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/11-pwm-update/ADR.md)
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/11-pwm-update/src/shadow.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/11-pwm-update/tests/test_shadow.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/11-pwm-update/src/model.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/11-pwm-update/README.md)

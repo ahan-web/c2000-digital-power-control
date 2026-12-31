@@ -61,3 +61,10 @@ I can make the dependency review smaller by loading a self-contained programming
 For this exercise I keep the manager outside the interval and require the listed writer accesses inside it to use RAM. That deliberately narrow rule makes the table easy to challenge. It cannot discover an omitted reader. Nor does a ready indication guarantee a good result. I still need final status and a comparison over the intended range before reporting that this programming operation succeeded.
 
 Even that report has a small scope. It describes one operation for one CPU. If power disappeared between that report and the corresponding work on the other CPU, which two images would meet at the next boot?
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/24-flash-execution/src/window.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/24-flash-execution/tests/test_window.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/24-flash-execution/src/window.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/24-flash-execution/README.md)

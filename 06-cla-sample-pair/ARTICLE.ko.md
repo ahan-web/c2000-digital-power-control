@@ -55,3 +55,10 @@ TI의 [F28004x 벅 태스크 소스](https://dev.ti.com/tirex/explore/content/C2
 정상인 한쪽을 재사용하고 싶다면 작은 사고 실험을 해 보자. 전류가 오지 않았을 때 Y의 전압을 큐에 남겨 둔다. 다음 X 차례에 그 전압이 큐의 맨 앞을 막는다. 뒤를 탐색하면 X를 살릴 수도 있지만 다음 Y 차례에는 남겨 둔 전압과 새로 들어온 전압을 구분해야 한다. 버퍼를 하나 더 둬도 값이 있느냐는 문제가 어느 값이냐는 문제로 옮겨 간다.
 
 실습에서는 표식 자체를 신뢰할 수 있고 발행된 쌍을 일관되게 읽을 수 있다고 가정했다. 실제 취득 시각을 얻는 방법, 카운터 순환 처리, 읽는 동안 생산자가 한쪽만 바꾸는 일을 막는 방법은 각각 따로 설계해야 한다. 07편은 쌍이 이미 검사를 통과한 지점에서 출발한다. 각 코드가 나타내는 물리량은 무엇일까?
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/06-cla-sample-pair/src/pairs.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/06-cla-sample-pair/tests/test_pairs.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/06-cla-sample-pair/src/pairs.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/06-cla-sample-pair/README.md)

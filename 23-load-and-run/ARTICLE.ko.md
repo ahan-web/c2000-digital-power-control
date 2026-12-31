@@ -63,3 +63,10 @@ RAM을 아끼는 일이 가장 중요하다면 플래시에서 바로 실행하�
 업데이트할 때만 쓰는 플래시 프로그래밍 커널은 사정이 다르다. 갱신하는 동안 RAM을 썼다가 애플리케이션이 필요로 하기 전에 돌려줄 수 있다. TI의 [부트로딩 가이드 SPRUJH3 §3·4](https://www.ti.com/lit/pdf/sprujh3)에는 로더가 커널에 제어를 넘기는 과정이 나온다. 애플리케이션 경로와 비교하기 좋은 설계다. 내가 기억하는 이더넷 업데이트가 이 방식이었다고 확인할 수는 없다.
 
 검토 결과로 남길 문장은 짧다. 두 CPU의 애플리케이션 빌드에는 일반 코드를 플래시에서 RAM으로 옮겨 실행하는 경로가 있었다. 업데이트 프로그램의 실행 위치는 미확인이다. 이 마지막 문장을 더 좁히려면 업데이트 프로그램 자체의 빌드, 적재와 진입 순서, 플래시가 작업 중이던 구간의 기록이 필요하다. 24편에서는 첫 명령어의 위치를 알아낸 뒤에도 남는 질문을 다룬다. 다음 읽기는 어디로 향할까?
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/23-load-and-run/src/placement.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/23-load-and-run/tests/test_placement.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/23-load-and-run/src/placement.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/23-load-and-run/README.md)

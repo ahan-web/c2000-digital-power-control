@@ -67,3 +67,10 @@ CC를 고른 데는 이유가 있다. 정전압 운전에서는 전압 루프가
 실제 대상에서는 준비용 사본을 둘 공간과 일관되게 갱신하는 방법이 필요하다. 취소와 재시작, 읽는 쪽이 이전 사본을 들고 있을 때의 재사용 규칙도 정해야 한다. [설계 결정 기록](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/15-stale-reference/ADR.md)에는 이 문제들을 미결로 남겼다. 호스트 모델은 인계 중간에 끼어들 수 없다고 가정한다. C28x에서의 시간 여유는 알 수 없다.
 
 정상 실행에서 말할 수 있는 범위는 꽤 좁다. 기대한 단계가 두 번의 연산과 두 번의 모의 반영까지 도달했다. 전류가 실제로 따라갔는지 알려면 어디서 언제 얻었는지 분명한 표본이 더 필요하다. 16편은 거기서 시작한다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/15-stale-reference/src/reference.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/15-stale-reference/tests/test_reference.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/15-stale-reference/src/reference.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/15-stale-reference/README.md)

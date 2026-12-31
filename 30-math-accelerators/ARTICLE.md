@@ -57,3 +57,10 @@ The fixture answers only the first kind of question, and only at the level of su
 The [exercise](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/30-math-accelerators) keeps its comparison narrow enough to audit by hand. I would expand a real evaluation in two directions. On the numerical side I would include values around both limits, small denominators, exceptional inputs and the controller state carried into subsequent samples. On the timing side I would match the binary, code placement, interrupt load and relevant PWM configuration to each record. A largest observed duration would still be a property of the covered cases.
 
 There is a cost to the [decision to require agreement](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/30-math-accelerators/ADR.md). A tiny, harmless branch difference can reject a worthwhile optimization. I would reconsider the rule if a bounded difference in subsequent state and output were acceptable under a written control requirement. Until then, the row I want to see is the awkward one in the middle of the trace. It answers the two questions a build option leaves open. Did the calculation make the same choice, and did that choice arrive in time?
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/30-math-accelerators/src/deadline.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/30-math-accelerators/tests/test_deadline.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/30-math-accelerators/src/check.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/30-math-accelerators/README.md)

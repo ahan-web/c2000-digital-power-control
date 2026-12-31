@@ -67,3 +67,10 @@ For the second policy I give the procedure exclusive publication rights. It hand
 On a target I would have to pay for a prepared copy, a way to publish it coherently, and rules for cancellation, restart and reuse while a reader still holds the old copy. The [decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/15-stale-reference/ADR.md) deliberately leaves those implementation questions open. The host model grants an indivisible handoff. It establishes no timing margin on a C28x.
 
 The strongest conclusion I can draw from a clean run is remarkably narrow. The expected step reached both calculations and both modeled loads. I still need a current sample with a known origin and time to say anything about tracking. That is where I would start Part 16.
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/15-stale-reference/src/reference.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/15-stale-reference/tests/test_reference.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/15-stale-reference/src/reference.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/15-stale-reference/README.md)

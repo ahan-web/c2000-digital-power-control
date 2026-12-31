@@ -55,3 +55,10 @@ TI의 [F2837xD CPU 타이머 지원 함수](https://github.com/TexasInstruments/
 틱마다 모든 채널을 처리하면 채널 사이에 의도적으로 둔 시차를 줄일 수 있다. 대신 모든 채널의 연산을 하나의 실행 기한 안에 마쳐야 한다. 교대로 처리하면 부하는 나뉘지만 채널별 차례가 줄어든다. 두 방식 중 하나를 고르려면 최악 실행시간과 허용할 채널 간 시차가 필요하다. 여기서 정적으로 읽은 내용으로는 실제 마감 여유나 기록의 신뢰성, PWM 동기 여부를 알 수 없다.
 
 06편으로 가져갈 행은 하나면 충분하다. 72 µs에 X가 다시 실행됐다. 이때 읽은 전압과 전류는 각각 어떤 값이었고 언제 취득했을까? 실행 일정을 완벽히 복원해도 그 두 시각은 아직 빈칸이다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/05-control-ticks/src/ticks.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/05-control-ticks/tests/test_ticks.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/05-control-ticks/src/ticks.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/05-control-ticks/README.md)

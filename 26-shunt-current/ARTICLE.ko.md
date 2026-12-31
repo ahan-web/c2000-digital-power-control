@@ -61,3 +61,10 @@ Digital Power Control on the TMS320F28377D의 26편이다. 03편에서는 배터
 마지막 뺄셈까지 보면 진단할 때 남길 항목이 분명해진다. 원시 코드, 그 표본에 사용한 영점과 배율, 유효 여부, 계산에 들어간 최종 피드백이다. 27편에서 단자 전압을 살펴볼 때는 한 가지를 더 묻는다. 배터리를 기준으로 두 감지점이 정확히 어디였을까?
 
 [실습 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/26-shunt-current) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/26-shunt-current/src/shunt.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/26-shunt-current/fixtures/shunt.csv) · [단위테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/26-shunt-current/tests/test_shunt.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/26-shunt-current/ADR.md)
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/26-shunt-current/src/shunt.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/26-shunt-current/tests/test_shunt.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/26-shunt-current/src/shunt.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/26-shunt-current/README.md)

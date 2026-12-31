@@ -61,3 +61,10 @@ GO가 남은 것도 주의해서 읽어야 한다. 문법과 명령 종류 검�
 B 단계 요청을 추적한다면 첫 관측란에는 ‘CPU2 접수’라고 적겠다. 그 요청에 대응하는 전송을 찾을 때까지 다음 칸은 비워 둔다. [TI의 CPU1 IPC 예제](https://github.com/TexasInstruments/c2000ware-core-sdk/blob/699b8c6aa190cf7430a36bdcf7f5b1ea2e928063/driverlib/f2837xd/examples/dual/ipc/ipc_ex3_basic_sysconfig_c28x1.c#L134-L145)를 보면 칸을 나누는 이유를 알 수 있다. 송신 측은 확인 응답을 기다린 뒤 처리 결과를 읽는다. 이 예제의 전송 방향과 목적은 따로 있으며 호스트 명령의 의미까지 정해 주지는 않는다.
 
 14편에서는 그다음 버퍼를 언제까지 유지해야 하는지 살펴본다. 읽는 쪽이 언제 일을 마쳤는지 확인한 뒤에야 각 제어 주기에서 어떤 전류 기준을 읽었는지 물을 수 있다. 그래프에 ‘제어 시작’이라는 세로선을 긋기 전에 꼭 답하고 싶은 질문이다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/13-host-command/src/stream.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/13-host-command/tests/test_stream.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/13-host-command/src/stream.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/13-host-command/README.md)

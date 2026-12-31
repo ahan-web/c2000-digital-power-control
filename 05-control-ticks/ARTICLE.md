@@ -55,3 +55,10 @@ A skipped visit raises a harder question. Multiplying the next error by the full
 Processing every channel on every tick would reduce the deliberate spacing between channels. It would also put the sum of their work against a single deadline. Alternating spreads that work but gives each channel fewer opportunities. I would want worst-case execution times and permissible interchannel skew before choosing between them. No measured deadline margin, capture reliability or PWM synchronization follows from this static reading.
 
 I would carry just one row into Part 06. At 72 µs, X ran again. Which voltage and current did that visit consume, and when were they acquired? Even a perfect answer to the scheduling question leaves both timestamps blank.
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/05-control-ticks/src/ticks.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/05-control-ticks/tests/test_ticks.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/05-control-ticks/src/ticks.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/05-control-ticks/README.md)

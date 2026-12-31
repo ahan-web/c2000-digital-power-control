@@ -65,3 +65,10 @@ Try `long`. Eight observations reduce the current noise estimate to 8.839 µA RM
 For the exercise I keep the longer acquisition and the shorter block. In a design review I would first ask whether the remaining period accommodates the real conversion and transfer schedule. If it does not, stretching the period reduces the update rate. A faster driver may preserve that rate at a cost in power and verification of stability under a switched load. The decision needs more than an ADC bit count. I would want the preceding channel, the first sample, the value actually used by the loop and the time it took to get there.
 
 [Lab guide](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/29-settling-error) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/29-settling-error/src/settle.py) · [Input vectors](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/29-settling-error/fixtures/settle.csv) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/29-settling-error/tests/test_settle.py) · [Decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/29-settling-error/ADR.md)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/29-settling-error/src/settle.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/29-settling-error/tests/test_settle.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/29-settling-error/src/settle.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/29-settling-error/README.md)

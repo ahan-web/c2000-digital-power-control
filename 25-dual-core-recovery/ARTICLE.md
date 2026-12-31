@@ -67,3 +67,10 @@ Keeping a previous pair buys a local choice when an update stops early. It costs
 I would want storage limits, reset behavior and a policy for repeated failed trials before choosing between those approaches. This experiment covers individual boundaries and one explicitly partial record. It cannot tell me how a physical write fails, whether the selector itself survives or how long recovery takes.
 
 The most useful result is a way to read a restart report. Which pair was selected from persistent evidence? Which two programs answered on this attempt? If the answers differ, the model waits. Even when they agree, the result says only that the two software identities met the exercise's conditions. Permission to energize a power stage requires separate evidence.
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/25-dual-core-recovery/src/recovery.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/25-dual-core-recovery/tests/test_recovery.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/25-dual-core-recovery/src/recovery.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/25-dual-core-recovery/README.md)

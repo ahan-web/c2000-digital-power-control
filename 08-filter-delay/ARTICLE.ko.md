@@ -53,3 +53,10 @@
 TI의 [디지털 전력제어 입문 슬라이드](https://www.ti.com/lit/ml/sprb211/sprb211.pdf) 7–12장은 취득, 양자화, PWM 분해능을 하나의 신호 경로에서 설명한다. 21장은 전압 모드 벅을 예로 들어 변환과 실행에 걸리는 시간과 PWM 재반영 방식을 가정해 지연을 계산한다. 이번 실습은 그보다 앞선 소프트웨어 읽기에서 끝난다. 슬라이드의 시간 추정치를 가져오면 다른 제어기의 가정까지 소리 없이 들어온다.
 
 [테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/08-filter-delay/tests/test_filter.py) 하나는 갱신 3 뒤의 보고만 없앤다. 그러면 갱신 4에서 원래 선택했던 5.75 A 대신 평균인 19/3 A가 나온다. 이동평균만 계속 사용하면 보고 시점에 따른 의존성이 사라진다. 선택 방식을 쓰면 초반 응답을 다르게 만들 수 있지만 두 이력을 계속 관리해야 하고 전환할 때 값이 뛸 수도 있다. 다음에 단계 경계에서 파형이 바뀐다면 이득과 함께 보고 이벤트와 피드백의 마지막 대입값부터 확인하겠다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/08-filter-delay/src/filter.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/08-filter-delay/tests/test_filter.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/08-filter-delay/src/filter.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/08-filter-delay/README.md)

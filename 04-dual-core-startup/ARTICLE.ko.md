@@ -73,3 +73,10 @@ epoch=7 PASS consumption allowed
 실습은 소비를 허용하는 데서 끝난다. 타이머가 실제로 동작했는지, 첫 표본 쌍이 유효했는지, 게이트가 열렸는지, 전류가 흘렀는지는 알 수 없다. 첫 질문에 대한 답도 그만큼 좁다. 검토한 빌드 구조에서 제어 연산까지 따라갈 수 있는 쪽은 CPU1이다. 그 연산이 언제 처음 의미를 가졌는지 알려면 실행 일정과 입력이 더 필요하다. [05편](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/05-control-ticks)에서 일정부터 살펴본다.
 
 [실습 안내](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup) · [모델](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/src/startup.py) · [합성 입력](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/fixtures) · [단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/tests/test_startup.py) · [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/04-dual-core-startup/ADR.md)
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/04-dual-core-startup/src/startup.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/04-dual-core-startup/tests/test_startup.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/04-dual-core-startup/src/startup.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/04-dual-core-startup/README.md)

@@ -57,3 +57,10 @@ Eclipse 기반 Code Composer Studio(CCS)에 전용 하드웨어 디버거를 연
 05편과 16편처럼 흐름이 궁금할 때는 실시간 창부터 열어 보겠다. 선후관계가 중요하다면 메모리를 할애해 취득 순번과 기준이 분명한 시각, 기록 완료 여부를 남기는 순환 기록을 쓰겠다. 읽는 쪽은 도중에 덮어쓴 기록을 판별할 수 있어야 하고 쓰는 쪽에는 처리 시간 예산이 필요하다. [설계 결정](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/32-real-time-debug/ADR.md)에서는 순서를 확인할 가치가 그 비용만큼 클 때 이 방법을 택한다.
 
 [오프라인 실습](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/32-real-time-debug)에서는 기록에 이상적인 시계를, 화면에는 지연 없는 읽기를 주었다. 그래도 각자의 표본 간격보다 짧은 사건은 둘 다 놓칠 수 있다. 관찰 결과에 덧붙일 가장 유용한 문장은 어쩌면 두 행 사이에 어떤 일이 있었을 가능성이 남는지에 관한 설명이다. 그래야 편리한 디버깅 도구로 어디까지 입증할 수 있는지 분명해진다.
+
+## 소스 코드 및 테스트
+
+- [C11 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/32-real-time-debug/src/capture.c)
+- [C11 단위 테스트](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/32-real-time-debug/tests/test_capture.c)
+- [Python 참조 구현](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/32-real-time-debug/src/check.py)
+- [빌드 및 실행 방법](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/32-real-time-debug/README.md)

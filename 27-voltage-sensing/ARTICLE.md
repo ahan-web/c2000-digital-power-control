@@ -66,3 +66,10 @@ I chose a single ideal difference stage to keep the two experiments easy to sepa
 A single difference stage avoids that particular skew in the model. It places more responsibility on resistor matching, input range and common-mode rejection, and it hides the two absolute values. Neither approach corrects a choice of sense point by itself. The question I would bring to a CV review is therefore quite specific. At the first disputed decision, which two potentials contributed to the feedback, how much current was flowing, and did the receiver still have room to measure both?
 
 [Lab guide](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing) · [Model](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing/src/voltage.py) · [Input vectors](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing/fixtures/voltage.csv) · [Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing/tests/test_voltage.py) · [Decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/27-voltage-sensing/ADR.md)
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/27-voltage-sensing/src/voltage.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/27-voltage-sensing/tests/test_voltage.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/27-voltage-sensing/src/voltage.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/27-voltage-sensing/README.md)

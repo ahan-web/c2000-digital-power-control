@@ -57,3 +57,10 @@ When both channels conduct the same steady current, a first estimate of channel 
 The [decision record](https://github.com/ahan-web/c2000-digital-power-control/blob/f3679a91ffefd728da4abf92a5c91415d6803c58/33-back-to-back-mosfets/ADR.md) accepts the second device for the two-polarity exercise. It assigns no thermal shutdown, current sensing or single-fault guarantee to the pair. Functions packaged into an integrated protection device require their own evidence. So does the transient path for current already flowing in an inductor when a control changes.
 
 Finally, a conducting branch can carry zero current when the loop has no net drive and no stored energy. A small voltage drop alone tells us very little. In an invented resistive example, 10 mV across 1 mΩ means 10 A. Add the zero offset and finite resolution discussed in Part 26 and several more states could produce the same reading. The [offline exercise](https://github.com/ahan-web/c2000-digital-power-control/tree/f3679a91ffefd728da4abf92a5c91415d6803c58/33-back-to-back-mosfets) ends with a narrower and more useful conclusion. For a specified connection, polarity and pair of device states, we can name the element that blocks the path or show exactly why none does.
+
+## Source Code & Tests
+
+- [C11 Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/33-back-to-back-mosfets/src/paths.c)
+- [C11 Unit Tests](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/33-back-to-back-mosfets/tests/test_paths.c)
+- [Python Reference Implementation](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/33-back-to-back-mosfets/src/check.py)
+- [Build & Run Instructions](https://github.com/ahan-web/c2000-digital-power-control/blob/d0f7368ffc01002bfb9981d159b326e60547d096/33-back-to-back-mosfets/README.md)
