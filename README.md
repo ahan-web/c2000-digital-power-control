@@ -10,7 +10,7 @@ If you can follow a C function and an interrupt, start with the [three diagrams 
 
 ### Three cases worth opening first
 
-- **[15 · A reference survives a step change](15-stale-reference/ARTICLE.md)** — Start here if you have time for one experiment. Two runs finish with the same value. Add a delayed write just after the procedure adopts the new reference and find the first calculation that differs. Periodic rewriting is cheap in storage, but it can arrive a tick too late. Publishing a complete snapshot costs another copy and a rule for when it can be reused.
+- **[15 · A reference survives a step change](15-stale-reference/ARTICLE.md)** — Both host replays end at `B/CC/6`. With the same delayed write, [the first read at t=6](15-stale-reference/tests/test_reference.c) sees `A/REST/0` under periodic repair. [Replay the snapshot policy](15-stale-reference/README.md#late-snapshot--exit-0) and the first read already sees `B/CC/6`. [What does that extra copy cost?](15-stale-reference/ADR.md)
 - **[26 · From shunt to signed current](26-shunt-current/ARTICLE.md)** — I worked on the sensing circuit, signal conditioning and input to the digital signal processor (DSP). Try the zero and discharge rows together. A zero-offset error and reversed polarity can both give the wrong sign near zero, yet they leave different evidence across the range.
 - **[33 · What remains conductive with PWM off?](33-back-to-back-mosfets/ARTICLE.md)** — Trace the two polarities through a pair of opposing MOSFETs. Then compare the state with both off against the case with one shorted in the model. The surviving diode helps explain why a software stop alone cannot prove that current is blocked in both directions.
 
@@ -36,7 +36,7 @@ C 함수 호출과 인터럽트를 따라갈 수 있다면 [00편의 흐름도 �
 
 ### 먼저 읽을 세 편
 
-- **[15 · 새 단계에서 이전 전류 기준을 읽었다면](15-stale-reference/ARTICLE.ko.md)** — 한 편만 실습한다면 여기서 시작한다. 전환 절차가 새 기준을 채택한 직후에 늦게 도착한 쓰기 하나를 끼워 넣어 보자. 끝값이 같아도 처음 어긋난 연산이 드러난다. 주기적으로 다시 쓰면 메모리는 아낄 수 있지만 한 틱 늦을 수 있다. 한 묶음으로 바꿔 주려면 사본을 둘 공간과 재사용 규칙이 필요하다.
+- **[15 · 새 단계에서 이전 전류 기준을 읽었다면](15-stale-reference/ARTICLE.ko.md)** — 두 PC 실습 모두 끝값은 `B/CC/6`이다. 늦은 쓰기가 끼어들면 주기적 재대입 방식에서는 [t=6의 첫 연산](15-stale-reference/tests/test_reference.c)이 `A/REST/0`을 읽는다. 같은 입력을 [묶음 교체 방식](15-stale-reference/README.md#late-snapshot--exit-0)으로 재생하면 처음부터 `B/CC/6`을 읽는다. [사본을 둘 공간과 재사용 규칙](15-stale-reference/ADR.md)이 필요한 이유다.
 - **[26 · 션트에서 부호 있는 전류까지](26-shunt-current/ARTICLE.ko.md)** — 직접 맡았던 전류 감지 회로와 신호 조정, 디지털 신호 프로세서(DSP) 입력을 따라간다. 영점과 방전 입력을 함께 보자. 영점이 밀려도, 극성이 뒤집혀도 0 근처에서는 부호가 틀릴 수 있다. 범위를 넓혀 보면 두 오류의 차이가 보인다.
 - **[33 · PWM을 꺼도 남는 전류 경로](33-back-to-back-mosfets/ARTICLE.ko.md)** — 역직렬 MOSFET 두 개에 걸리는 전압의 극성을 바꿔 가며 경로를 짚는다. 모형에서 두 소자가 모두 꺼진 경우와 하나가 단락된 경우를 비교한다. 남은 다이오드의 방향을 보면 소프트웨어 정지 기록만으로 양방향 전류 차단을 판단하기 어려운 이유가 보인다.
 

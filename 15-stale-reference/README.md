@@ -4,6 +4,8 @@ Digital Power Control on the TMS320F28377D · Part 15
 
 [English](ARTICLE.md) · [한국어](ARTICLE.ko.md) · [Decision](ADR.md)
 
+Compare the [late rewrite](#late-rewrite--exit-1) with the [snapshot](#late-snapshot--exit-0) on the same [synthetic input](fixtures/late.csv). Both load `B/CC/6` at t=10. The [C test](tests/test_reference.c) catches the stale read at t=6 before a later repair hides it. Even with a correct snapshot, [the load at t=7 can retain the previous target](#missed-snapshot--exit-1). These are virtual ticks.
+
 ## C11 host lab
 
 [Source](src/reference.c) · [Types](src/reference.h) · [Tests](tests/test_reference.c)
